@@ -199,6 +199,9 @@
     "questions_on_a_misheard_word": 145
    }
   },
+  "fired_garbled": 263,
+  "fired_well_read": 133,
+  "fired_misread": 88,
   "fired_cases": [
    {
     "conf_u": 0.0104,

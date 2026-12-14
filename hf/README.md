@@ -74,7 +74,7 @@ so a verifier is scored both on accuracy and on how long before the end of speec
 | `traces_*` | one per utterance | streaming recognizer output for each set: `events` (`t`, `text`), `final`, `speech_end`, `end_t`, `duration` |
 | `sentences` | 2,089 | the correct sentences the corpus was built from |
 | `confidence` | 4,705 | every utterance of the three sets, transcribed with word confidence on: `final`, `words` (`w`, `conf`, `start`, `end`) |
-| `speechocean_confidence` | 2,500 + 2,500 | SpeechOcean762 (real non-native read speech, CC BY 4.0): `text` (the script), `speaker`, `age`, `accuracy`, `ref` (each script word with the experts' accuracy 0-10 and mispronunciation flag), and our recognizer's `final` and `words` with confidences |
+| `speechocean_confidence` | 2,500 + 2,500 | SpeechOcean762 (real non-native read speech for pronunciation assessment, no grammar labels; CC BY 4.0): `text` (the script), `speaker`, `age`, `accuracy`, `ref` (each script word with the experts' accuracy 0-10 and mispronunciation flag), and our recognizer's `final` and `words` with confidences |
 
 The `split` column inside `corpus` is the benchmark's own train/dev/test split; the Hugging Face
 split name is only a container. `audit*.json` (in `data/`) map each utterance id to an

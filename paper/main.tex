@@ -25,12 +25,14 @@ A spoken grammar tutor that corrects a learner in real time has two ways to be w
 learner's sentence may be grammatical, or the recognizer may have misheard it. We use the word
 confidences that a streaming RNN-T recognizer already computes to turn a correction into a
 question (``Did you say \emph{X}?'') when any word was poorly heard.
-On SpeechOcean762, real non-native read speech scored word by word by experts, confidence
-separates misrecognized words with AUROC \WordAuroc{} and garbled utterances with AUROC
-\UttAuroc{}. A deployed corrector (a Qwen3-4B probe confirmed by a cloud model) wrongly
-corrects \SOFlagRate{} of the grammatical utterances there, every time because of
-misrecognition; with a threshold fitted on the training half the gate turns \SOUttRemoved{}
-of these into questions, leaving \SOUttLeftRate{}. On synthesized speech the gate keeps
+SpeechOcean762 is a pronunciation corpus: non-native speakers read scripts aloud and experts
+score every word. It has no grammar labels and no spontaneous learner errors, so we use it
+only to measure false corrections. On it, confidence separates misrecognized words with AUROC
+\WordAuroc{} and garbled utterances with AUROC \UttAuroc{}. Of the utterances whose script a
+deployed corrector (a Qwen3-4B probe confirmed by a cloud model) accepts, it corrects
+\SOFlagRate{}, always on a transcript that differs from the script: the recognizer misheard,
+or the learner misread or mispronounced a word. With a threshold fitted on the training half
+the gate turns \SOUttRemoved{} of these into questions, leaving \SOUttLeftRate{} of the utterances. On synthesized speech the gate keeps
 \BenchKeptUtt{} of the right corrections but removes few false ones: synthesized voices are
 misheard confidently, and homophones are invisible to confidence.
 We also cut the verifier itself. Removing the 16 least influential of its 36 layers and healing
@@ -56,7 +58,7 @@ see the problem: the transcript it reads \emph{is} ungrammatical.
 The recognizer, however, knows when it is unsure. We ask three questions:
 \begin{enumerate}
 \item Does a streaming recognizer's word confidence identify the words it got wrong on real
-non-native speech, including the words a learner mispronounced?
+non-native read speech, including the words a learner mispronounced?
 \item If a correction is turned into a clarifying question whenever its words are poorly heard,
 how many false corrections are removed, and how many right corrections are lost?
 \item How small can the verifier be made by removing whole layers, and does a short healing
@@ -82,7 +84,8 @@ on a non-understanding is a standard recovery strategy in spoken dialogue system
 SpeechOcean762 \citep{zhang2021speechocean} has 5,000 English utterances read by 250 Mandarin
 speakers, half of them children, each word scored 0--10 by five experts. We use it not to
 assess pronunciation but as real non-native speech with a known script, so that every
-recognition error is known.
+difference between transcript and script is known. It is read speech and has no grammar
+annotation: it can show false corrections, never missed ones.
 
 \paragraph{Depth pruning.}
 ShortGPT \citep{men2024shortgpt} removes the layers whose output is most similar to their input
@@ -108,16 +111,23 @@ check about 0.9~s.
 the correction calls wrong (\emph{targeted gate}), or over all words (\emph{utterance gate}),
 falling back to all words if the named words are not found in the transcript. If $c<\tau$ the
 tutor asks ``Did you say \emph{w}?'' about the least confident word $w$ instead of correcting.
+(The deployed tutor names the words the correction calls wrong instead: the least confident
+word is often a function word, and ``Did you say \emph{a}?'' helps nobody.)
 $\tau$ is the threshold with the best F1 for ``this word is misrecognized'' on the SpeechOcean762
 training half; it is then fixed for every other result.
 
 \paragraph{Data.}
 \emph{SpeechOcean762}: we transcribe all 5,000 utterances and align each transcript to its
 script (Levenshtein, ties toward matches); a recognized word is \emph{misrecognized} if it is a
-substitution or an insertion. \SOGarbled{} of the \SOTest{} test utterances contain at least
-one recognition error. For the grammar experiment we drop utterances whose script itself is
-flagged by the corrector (some scripts are ungrammatical), so every remaining correction is a
-false correction caused by recognition.
+substitution or an insertion. Against the script this covers both the recognizer's errors and
+words the learner misread or mispronounced; the corpus does not separate them, but the experts'
+word scores indicate which. \SOGarbled{} of the \SOTest{} test utterances contain at least
+one such word. The scripts are not all grammatical (``Jim wants have some pork''), and the
+corpus has no grammar labels. For the grammar experiment we drop the utterances whose script
+the corrector itself flags (\SOScriptFlagged{}, \SOScriptFlaggedPct{}) and take the remaining
+scripts as the reference, so every remaining correction is a false one with respect to the
+script. Scripts with an error the corrector misses stay in; a correction of such an utterance
+is still counted false, since it is caused by words that differ from the script.
 \emph{Benchmark}: the three sets of streaming-grammar-bench (corpus: injected errors; natural:
 learner-style errors; clean: grammatical speech), synthesized speech, test split, rows of the
 reporting half only.
@@ -158,13 +168,16 @@ SpeechOcean762 test, by threshold.}
 \end{figure}
 
 \subsection{Asking instead of correcting}
-\paragraph{Real speech.} \SOScriptFlagged{} SpeechOcean762 test scripts are themselves flagged by
+\paragraph{Read L2 speech.} \SOScriptFlagged{} SpeechOcean762 test scripts are themselves flagged by
 the corrector (``Layla wants have some salad'') and are set aside. On the remaining \SOEligible{}
-utterances every correction is a false one, caused by the recognizer: the deployed corrector
-fires on \SOFlags{} of them (\SOFlagRate{}). The utterance gate turns \SOUttRemoved{} of these
+utterances every correction is a false one: the deployed corrector fires on \SOFlags{} of them
+(\SOFlagRate{}), every time on a transcript that differs from the script. In \SOFiredWellRead{}
+of these the experts scored every script word the transcript changed or lost at 8 or above, so
+the recognizer misheard well-pronounced speech; in \SOFiredMisread{} at least one such word was
+scored 4 or below, so the learner's own reading contributed. The utterance gate turns \SOUttRemoved{} of these
 into questions, leaving \SOUttLeft{} false corrections (\SOUttLeftRate{} of utterances; 95\%
 Wilson interval of the share left: \SOUttLeftCI{}). \SOUttAskRight{} of the \SOUttAsks{}
-questions ask about a word that was indeed misheard; the rest ask about a well-heard word of a
+questions ask about a word that was indeed misrecognized; the rest ask about a well-heard word of a
 sentence that was garbled elsewhere. The targeted gate, which looks only at the words the
 correction names, asks better questions (\SOTgtAskRight{} on a misheard word) but leaves
 \SOTgtLeft{} false corrections: the recognizer's error is often not where the corrector sees
@@ -179,13 +192,13 @@ misrecognition; the utterance gate removes only \CleanRemovedUtt{} of them.
 Synthesized voices are recognized with high confidence even when misrecognized, and many of the
 remaining errors are homophones or near-homophones (``need dough'' for ``knead dough'',
 ``covered to cover''), which no acoustic confidence can flag. Figure~\ref{fig:tradeoff} shows
-the whole trade-off: on real speech the false corrections fall steeply with $\tau$ while on
+the whole trade-off: on read L2 speech the false corrections fall steeply with $\tau$ while on
 synthesized speech the right corrections are lost almost as fast as the false ones.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.7\linewidth]{gate-tradeoff.pdf}
-\caption{Utterance gate by threshold: false corrections left on real speech (SpeechOcean762) and,
+\caption{Utterance gate by threshold: false corrections left on read L2 speech (SpeechOcean762) and,
 on the benchmark, right corrections kept and false corrections left, each as a share of its
 count without the gate.}
 \label{fig:tradeoff}
@@ -194,8 +207,9 @@ count without the gate.}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{gate-outcomes.pdf}
-\caption{What the learner hears, by gate policy. Left: real speech (SpeechOcean762), the
-corrections made on utterances whose script is grammatical, all caused by misrecognition;
+\caption{What the learner hears, by gate policy. Left: read L2 speech (SpeechOcean762), the
+corrections made on utterances whose script the corrector accepts, all on a transcript that
+differs from the script;
 questions split by whether the word asked about was misheard. Middle: ungrammatical benchmark
 utterances (corpus and natural, test). Right: the corrector's flags on grammatical benchmark
 utterances, split by cause (misrecognition or the corrector's own error).}
@@ -287,7 +301,11 @@ splits) and the false-alarm rate on the clean set, by layers removed.}
 
 \section{Limitations}
 The benchmark speech is synthesized; SpeechOcean762 is real but read, from Mandarin speakers
-only, and its scripts are simple. The gate is evaluated on final transcripts; questions are
+only, and its scripts are simple. It is a pronunciation corpus with no grammar labels, so on
+real speech we measure only false corrections. What the gate costs in right corrections is
+measured only on synthesized speech, whose errors are injected or written by a model; it is not
+measured on real, spontaneous learner errors. Its reference is the
+script, so ``misrecognized'' includes words the learner misread. The gate is evaluated on final transcripts; questions are
 counted, not tested with learners, and whether a learner prefers a question to a silent miss is
 not measured. The confidence threshold is fitted on read child and adult speech and may not
 transfer to spontaneous speech. Pruning is evaluated at a single target precision, with

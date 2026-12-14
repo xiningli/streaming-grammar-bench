@@ -259,9 +259,14 @@ def sentence_case(text: str) -> str:
 
 
 def so_grammar(rows: list[dict], thr: float) -> dict:
-    """Real L2 speech read from a script: a correction is about the learner's grammar only if
-    the script itself is not flagged; a flag on the transcript of a script the corrector passes
-    is the recognizer's doing."""
+    """Real L2 speech read from a script. SpeechOcean762 has no grammar labels, and some scripts
+    are themselves ungrammatical ("Jim wants have some pork"): scripts the corrector flags are
+    set aside, and the rest are the reference. A correction of a transcript whose script the
+    corrector passes is a false one; it always comes from a transcript that differs from the
+    script, either because the recognizer misheard or because the learner misread or
+    mispronounced. The experts' word scores tell the two apart: `fired_well_read` counts
+    corrections where every script word the transcript lost or changed was scored >= 8 (the
+    recognizer's doing), `fired_misread` those where one was scored <= 4."""
     hyps = [r["final"] for r in rows if r["final"]]
     refs = [sentence_case(r["text"]) for r in rows]
     scores = probe_scores(hyps + refs)
@@ -286,10 +291,15 @@ def so_grammar(rows: list[dict], thr: float) -> dict:
         if hyp_fired:
             idx = [j for j, (w, c) in enumerate(hyp) if w == word_t and c == conf_t]
             asked_wrong = bool(idx) and idx[0] in wrongs
-        cases.append({"id": r["id"], "fired": hyp_fired, "garbled": r["garbled"], "conf_t": conf_t, "conf_u": conf_u,
+        lost = [r["ref"][i]["accuracy"] for i, j in r["pairs"]
+                if i is not None and (j is None or token(r["ref"][i]["w"]) != r["hyp"][j][0])]
+        cases.append({"id": r["id"], "fired": hyp_fired, "garbled": r["garbled"], "lost_min": min(lost, default=10), "conf_t": conf_t, "conf_u": conf_u,
                       "asked_word": word_t, "asked_word_wrong": asked_wrong,
                       "verdict": verdict, "final": r["final"], "text": r["text"]})
     out["recognition_flags"] = sum(c["fired"] for c in cases)
+    out["fired_garbled"] = sum(c["fired"] and c["garbled"] for c in cases)
+    out["fired_well_read"] = sum(c["fired"] and c["lost_min"] >= 8 for c in cases)
+    out["fired_misread"] = sum(c["fired"] and c["lost_min"] <= 4 for c in cases)
     for name, key, t in (("no gate", "conf_u", None), ("utterance gate", "conf_u", thr), ("targeted gate", "conf_t", thr)):
         d = [decide(c["fired"], c[key], t) for c in cases]
         asks = [c for c, x in zip(cases, d) if x == "ask"]

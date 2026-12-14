@@ -1,10 +1,10 @@
 \begin{table}[t]
 \centering\small
-\caption{What the learner hears, by gate policy ($\tau=0.20$). Real speech: utterances whose script passes the corrector, so every correction is caused by misrecognition; ``on misheard'' counts questions whose word was indeed misrecognized. Benchmark: test split, synthesized speech.}
+\caption{What the learner hears, by gate policy ($\tau=0.20$). Read L2 speech: utterances whose script passes the corrector, so every correction is false and made on a transcript that differs from the script; ``on misheard'' counts questions whose word was indeed misrecognized. Benchmark: test split, synthesized speech.}
 \label{tab:gate}
 \resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrr}
 \toprule
- & \multicolumn{2}{c}{Real speech (SpeechOcean762)} & \multicolumn{2}{c}{Benchmark, ungrammatical} & \multicolumn{2}{c}{Benchmark, grammatical} \\
+ & \multicolumn{2}{c}{Read L2 speech (SpeechOcean762)} & \multicolumn{2}{c}{Benchmark, ungrammatical} & \multicolumn{2}{c}{Benchmark, grammatical} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
 Gate & false corr. & questions (on misheard) & corrections & questions & false corr. & questions \\
 \midrule
