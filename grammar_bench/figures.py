@@ -146,21 +146,21 @@ def stack(ax, i, segs, n, rows, panel, pol):
 
 
 def fig_gate(g: dict) -> None:
-    """What the learner hears, by policy: real speech (SpeechOcean762) and the benchmark sets."""
+    """What the learner hears, by policy: read L2 speech (SpeechOcean762) and the benchmark sets."""
     so = g["speechocean_grammar"]
     bench = g["benchmark"]
     fig, axes = plt.subplots(1, 4, figsize=(9.4, 3.0), gridspec_kw={"width_ratios": [1, 1, 1, 1.15]})
     rows = []
-    # Real speech: every flag is caused by recognition (the script itself passes the corrector).
+    # Read L2 speech: every flag is false and on a transcript that differs from the script (which passes the corrector).
     ax = axes[0]
     n = so["recognition_flags"]
     for i, (pol, _) in enumerate(POLICIES):
         p = so["policies"][pol]
-        stack(ax, i, [("false correction, misheard", p["false_corrections"], ORANGE, ""),
+        stack(ax, i, [("false correction, misheard (panel 1: or misread)", p["false_corrections"], ORANGE, ""),
                       (Q, p["questions_on_a_misheard_word"], YELLOW, "..."),
                       ("question on a word heard right (panel 1)", p["questions"] - p["questions_on_a_misheard_word"], AQUA, "//")],
               n, rows, "speechocean", pol)
-    ax.set_title(f"real speech (SpeechOcean762):\nflags from misrecognition, n={n}", fontsize=8)
+    ax.set_title(f"read L2 speech (SpeechOcean762):\nfalse corrections, n={n}", fontsize=8)
     # Benchmark: right corrections on the two error sets, false ones on the clean set.
     ax = axes[1]
     err = sum(bench[s]["errors"] for s in ("corpus", "natural"))
@@ -175,7 +175,7 @@ def fig_gate(g: dict) -> None:
     fired = c["policies"]["no gate"]["false_corrections"]
     for i, (pol, _) in enumerate(POLICIES):
         p = c["policies"][pol]
-        stack(ax, i, [("false correction, misheard", p["false_corrections_misheard"], ORANGE, ""),
+        stack(ax, i, [("false correction, misheard (panel 1: or misread)", p["false_corrections_misheard"], ORANGE, ""),
                       ("false correction, corrector", p["false_corrections"] - p["false_corrections_misheard"], ORANGE, "xx"),
                       (Q, p["questions_on_clean"], YELLOW, "...")], fired, rows, "benchmark-clean", pol)
     ax.set_title(f"benchmark, grammatical: flags\nof {c['utterances']} utterances, n={fired}", fontsize=8)
@@ -203,7 +203,7 @@ def fig_tradeoff(g: dict) -> None:
     bench = [c for s in ("corpus", "natural", "clean") for c in g["benchmark"][s]["fired_cases"]]
     taus = [x / 100 for x in range(0, 61)]
     series = [
-        ("real speech: false corrections left", BLUE, "-", "o",
+        ("read L2 speech: false corrections left", BLUE, "-", "o",
          lambda t: sum(c["conf_u"] >= t for c in so) / len(so)),
         ("benchmark: right corrections kept", ORANGE, "--", "s",
          lambda t: sum(c["conf_u"] >= t for c in bench if c["error"]) / sum(c["error"] for c in bench)),

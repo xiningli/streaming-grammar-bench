@@ -1,11 +1,11 @@
 panel,policy,outcome,count,of
-speechocean,no gate,"false correction, misheard",263,263
+speechocean,no gate,"false correction, misheard (panel 1: or misread)",263,263
 speechocean,no gate,question (in panel 1: on a misheard word),0,263
 speechocean,no gate,question on a word heard right (panel 1),0,263
-speechocean,utterance gate,"false correction, misheard",20,263
+speechocean,utterance gate,"false correction, misheard (panel 1: or misread)",20,263
 speechocean,utterance gate,question (in panel 1: on a misheard word),158,263
 speechocean,utterance gate,question on a word heard right (panel 1),85,263
-speechocean,targeted gate,"false correction, misheard",52,263
+speechocean,targeted gate,"false correction, misheard (panel 1: or misread)",52,263
 speechocean,targeted gate,question (in panel 1: on a misheard word),145,263
 speechocean,targeted gate,question on a word heard right (panel 1),66,263
 benchmark-errors,no gate,correction,206,304
@@ -17,12 +17,12 @@ benchmark-errors,utterance gate,missed,98,304
 benchmark-errors,targeted gate,correction,186,304
 benchmark-errors,targeted gate,question (in panel 1: on a misheard word),20,304
 benchmark-errors,targeted gate,missed,98,304
-benchmark-clean,no gate,"false correction, misheard",24,31
+benchmark-clean,no gate,"false correction, misheard (panel 1: or misread)",24,31
 benchmark-clean,no gate,"false correction, corrector",7,31
 benchmark-clean,no gate,question (in panel 1: on a misheard word),0,31
-benchmark-clean,utterance gate,"false correction, misheard",17,31
+benchmark-clean,utterance gate,"false correction, misheard (panel 1: or misread)",17,31
 benchmark-clean,utterance gate,"false correction, corrector",6,31
 benchmark-clean,utterance gate,question (in panel 1: on a misheard word),8,31
-benchmark-clean,targeted gate,"false correction, misheard",21,31
+benchmark-clean,targeted gate,"false correction, misheard (panel 1: or misread)",21,31
 benchmark-clean,targeted gate,"false correction, corrector",6,31
 benchmark-clean,targeted gate,question (in panel 1: on a misheard word),4,31

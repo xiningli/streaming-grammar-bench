@@ -67,11 +67,16 @@ instead of correcting.
 
 | | Without the gate | Utterance gate |
 |---|---|---|
-| Real L2 speech (SpeechOcean762 test, scripts the corrector passes): false corrections | 263 of 2,230 (11.8%) | 20 (0.9%); 243 become questions |
+| Read L2 speech (SpeechOcean762 test, scripts the corrector passes): false corrections | 263 of 2,230 (11.8%) | 20 (0.9%); 243 become questions |
 | Benchmark, ungrammatical (corpus + natural test): right corrections | 206 | 182 (+24 questions) |
 | Benchmark, grammatical (clean test): false corrections | 31 of 1,492 | 23 (+8 questions) |
 
-Word confidence finds misrecognized words with AUROC 0.815 on real non-native speech, and
+SpeechOcean762 is a pronunciation corpus of scripts read aloud: it has no grammar labels, so it
+measures only false corrections. All 263 are made on a transcript that differs from the script;
+in 133 the experts scored every changed word as well pronounced (the recognizer misheard), in 88
+at least one as badly pronounced (the learner's reading contributed).
+
+Word confidence finds misrecognized words with AUROC 0.815 on real non-native read speech, and
 utterances with any recognition error with AUROC 0.849. On synthesized speech the gate helps
 little: misrecognitions of synthesized voices are confident, and homophones ("need dough" for
 "knead dough") are invisible to confidence.

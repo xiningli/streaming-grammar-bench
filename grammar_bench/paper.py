@@ -61,6 +61,9 @@ def macros(g: dict) -> dict[str, str]:
         "SOEligible": f"{eligible:,}".replace(",", "{,}"),
         "SOFlags": str(n),
         "SOFlagRate": pct(n / eligible, 1),
+        "SOFiredWellRead": str(sg["fired_well_read"]),
+        "SOFiredMisread": str(sg["fired_misread"]),
+        "SOScriptFlaggedPct": pct(sg["script_flagged"] / sg["utterances"]),
         "SOUttLeft": str(ug["false_corrections"]),
         "SOUttLeftRate": pct(ug["false_corrections"] / eligible, 1),
         "SOUttRemoved": pct(1 - ug["false_corrections"] / n),
@@ -163,12 +166,12 @@ def table_op() -> str:
 def table_gate(g: dict) -> str:
     sg, bench = g["speechocean_grammar"], g["benchmark"]
     lines = [r"\begin{table}[t]", r"\centering\small",
-             r"\caption{What the learner hears, by gate policy ($\tau=" + f"{g['threshold']:.2f}" + r"$). Real speech:"
-             r" utterances whose script passes the corrector, so every correction is caused by misrecognition;"
+             r"\caption{What the learner hears, by gate policy ($\tau=" + f"{g['threshold']:.2f}" + r"$). Read L2 speech:"
+             r" utterances whose script passes the corrector, so every correction is false and made on a transcript that differs from the script;"
              r" ``on misheard'' counts questions whose word was indeed misrecognized. Benchmark: test split,"
              r" synthesized speech.}", r"\label{tab:gate}",
              r"\begin{tabular}{lrrrrrr}", r"\toprule",
-             r" & \multicolumn{2}{c}{Real speech (SpeechOcean762)} & \multicolumn{2}{c}{Benchmark, ungrammatical} & \multicolumn{2}{c}{Benchmark, grammatical} \\",
+             r" & \multicolumn{2}{c}{Read L2 speech (SpeechOcean762)} & \multicolumn{2}{c}{Benchmark, ungrammatical} & \multicolumn{2}{c}{Benchmark, grammatical} \\",
              r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}",
              r"Gate & false corr. & questions (on misheard) & corrections & questions & false corr. & questions \\", r"\midrule"]
     for pol in ("no gate", "utterance gate", "targeted gate"):
