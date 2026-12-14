@@ -1,4 +1,4 @@
-"""Replay the recorded ASR traces through the verifiers and their monitor (ADR-041).
+"""Replay the recorded ASR traces through the verifiers and their monitor.
 
 Precision is end to end: a clean utterance the ASR garbled and a verifier flagged is a false
 alarm, because the visitor said nothing wrong. Thresholds are fitted on the train and dev splits

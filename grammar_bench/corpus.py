@@ -1,4 +1,4 @@
-"""Assemble the labelled corpus (ADR-041): erroneous and clean utterances from disjoint sentences.
+"""Assemble the labelled corpus: erroneous and clean utterances from disjoint sentences.
 
     .venv/bin/python -m grammar_bench.corpus --sentences grammar_bench/data/sentences.jsonl --out grammar_bench/data/corpus.jsonl
 """
@@ -11,7 +11,7 @@ from collections import Counter
 
 from grammar_bench.inject import INJECTORS
 
-# Voices for the synthesizer: none of them the owner's, several of them non-native, because a
+# Voices for the synthesizer: designed voices, none cloned from a real person, several of them non-native, because a
 # visitor who makes grammar errors is more often speaking a second language.
 VOICES = [
     "A young adult woman with a clear American accent, speaking casually at a normal pace.",

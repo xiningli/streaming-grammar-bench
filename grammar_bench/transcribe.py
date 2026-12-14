@@ -1,6 +1,6 @@
-"""Stream every corpus utterance through the production streaming recognizer (asr_stream/,
-ADR-039) and record what a monitor would have seen: the transcript after each chunk, with the
-time it was known. These traces are the replayable event log of ADR-041.
+"""Stream every corpus utterance through a streaming recognizer service and record what a
+monitor would have seen: the transcript after each chunk, with the time it was known. These
+traces are the benchmark's replayable event log.
 
 Runs in the streaming-ASR environment:
     .tools/asr/venv/bin/python -m grammar_bench.transcribe --corpus grammar_bench/data/corpus.jsonl \

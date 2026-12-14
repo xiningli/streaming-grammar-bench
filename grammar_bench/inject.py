@@ -1,4 +1,4 @@
-"""Deterministic grammar-error injection with exact labels (ADR-041).
+"""Deterministic grammar-error injection with exact labels.
 
 Every injector is a pure function `words -> Injection | None`. It only makes errors that are
 *prefix-decidable*: once the word at `decidable_at` has been heard, no continuation makes the

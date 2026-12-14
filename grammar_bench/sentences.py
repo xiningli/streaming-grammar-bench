@@ -1,4 +1,4 @@
-"""Correct visitor utterances for the grammar-verifier corpus (ADR-041), written by the local
+"""Correct visitor utterances for the grammar-verifier corpus, written by the local
 Qwen3-4B-Instruct-2507 (Apache-2.0) so nothing here comes from a licensed learner corpus.
 
 Each request asks for short spoken lines a visitor might say to the digital human of an AI

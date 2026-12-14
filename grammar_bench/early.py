@@ -1,4 +1,4 @@
-"""The streaming half of the corrector (ADR-042), scored on the recorded recognizer traces.
+"""The streaming half of the corrector, scored on the recorded recognizer traces.
 
     python -m grammar_bench.early
 

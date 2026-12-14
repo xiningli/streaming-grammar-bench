@@ -1,4 +1,4 @@
-"""Gate measurement (ADR-041): what the streaming ASR does to grammar errors.
+"""Gate measurement: what the streaming ASR does to grammar errors.
 
 For each erroneous utterance: does the injected error survive into the transcript, word for
 word (the recall ceiling of any text-based verifier)? For each clean utterance: does the ASR

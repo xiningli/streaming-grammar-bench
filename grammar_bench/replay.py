@@ -1,4 +1,4 @@
-"""Export recorded traces as a Flink replay with golden verdicts (ADR-041).
+"""Export recorded traces as a Flink replay with golden verdicts.
 
 Writes the event stream the Flink `VerifierMonitor` consumes, built from the benchmark's own
 recorded recognizer traces and cached verifier scores, and the verdicts the Python monitor

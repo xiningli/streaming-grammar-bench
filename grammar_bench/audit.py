@@ -1,4 +1,4 @@
-"""Label audit (ADR-041): an independent judge (Claude Sonnet) reads every corpus sentence and
+"""Label audit: an independent judge (Claude Sonnet) reads every corpus sentence and
 says which are ungrammatical. Clean sentences it rejects and injected errors it accepts are
 dropped from evaluation. The judge is never one of the verifiers evaluated, so the audit cannot
 flatter them. Needs ANTHROPIC_API_KEY in the environment.

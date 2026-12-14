@@ -1,4 +1,4 @@
-"""Train the prefix-aware grammar detector (ADR-041) on Tatoeba sentences (CC BY 2.0 FR) with
+"""Train the prefix-aware grammar detector on Tatoeba sentences (CC BY 2.0 FR) with
 injected errors, from google/electra-large-discriminator (Apache-2.0).
 
 What makes it a *streaming* detector is the labels. Every sentence is cut into prefixes, as a

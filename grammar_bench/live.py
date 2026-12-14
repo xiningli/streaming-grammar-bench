@@ -1,4 +1,4 @@
-"""Grammar correction for the visitor (ADR-042): two checks must agree before the digital human
+"""Grammar correction for the visitor: two checks must agree before the digital human
 corrects anyone.
 
 1. The probe: a resident local model (Qwen3-4B in the original system) asked whether the final
@@ -25,7 +25,7 @@ from typing import Callable
 
 LOG = logging.getLogger("mirror.grammar")
 ENABLED = os.environ.get("GRAMMAR_ENABLED", "1") != "0"
-# The streaming half (ADR-042): Flink's monitor flags a prefix and the cloud is asked at once.
+# The streaming half: Flink's monitor flags a prefix and the cloud is asked at once.
 EARLY = os.environ.get("GRAMMAR_EARLY", "1") != "0"
 EARLY_KEEP_S = 30.0
 # Chosen on the corpus train+dev rows by grammar_bench/confirm.py.

@@ -1,4 +1,4 @@
-"""Deterministic parts of the streaming grammar benchmark (benchmark/grammar, ADR-041)."""
+"""Deterministic parts of the streaming grammar benchmark ."""
 import json
 import random
 import unittest

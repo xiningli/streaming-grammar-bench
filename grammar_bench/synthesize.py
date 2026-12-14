@@ -1,5 +1,5 @@
 """Speak the corpus with Qwen3-TTS VoiceDesign (Apache-2.0), one designed voice per utterance,
-none of them the owner's (ADR-041). Writes 16 kHz mono wavs next to the corpus.
+none cloned from a real person. Writes 16 kHz mono wavs next to the corpus.
 
 Runs in the environment that has `qwen-tts` installed:
     python3 -m grammar_bench.synthesize --corpus grammar_bench/data/corpus.jsonl --audio .tools/grammar_bench/audio

@@ -19,7 +19,7 @@ class GrammarTests(unittest.TestCase):
         self.assertIsNone(grammar.clean(text, {**ok, 'category': 'word choice'})['corrected'])
         self.assertIsNone(grammar.clean(text, {**ok, 'right': 'have worked'})['corrected'])
         self.assertIsNone(grammar.clean(text, {'corrected': None})['corrected'])
-        # Review of ADR-042: whole words only, and the right words must be in the correction.
+        # Review: whole words only, and the right words must be in the correction.
         self.assertIsNone(grammar.clean('this car are red', {**ok, 'corrected': 'This car is red.', 'wrong': 'is', 'right': 'are'})['corrected'])
         self.assertIsNone(grammar.clean('the data looks fine to me', {**ok, 'corrected': 'The data look fine.', 'wrong': 'a', 'right': 'the'})['corrected'])
         self.assertIsNone(grammar.clean(text, {**ok, 'right': ''})['corrected'])
@@ -94,7 +94,7 @@ class EarlyTests(unittest.TestCase):
         self.assertNotIn('s1', grammar._early, 'used once')
 
     def test_an_early_correction_belongs_to_its_utterance(self):
-        # Re-review of ADR-042: a session-only key let utterance 1's correction reach turn 2.
+        # Re-review: a session-only key let utterance 1's correction reach turn 2.
         self.flag(self.VERDICT, utterance=1)
         with patch.object(grammar._corrector, 'check', lambda text: {'corrected': None}):
             self.assertEqual(grammar.start(self.TEXT, lambda p: 1.0, 's1', 2).outcome()['result'], 'declined')

@@ -1,4 +1,4 @@
-"""The clean set (ADR-041): grammatical utterances only, to measure false alarms with a bound
+"""The clean set: grammatical utterances only, to measure false alarms with a bound
 tight enough to matter. Zero false alarms in 127 clean utterances still allows a rate of 3%;
 in 3,000 it allows about 0.13%.
 

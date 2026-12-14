@@ -1,9 +1,9 @@
-"""The grammar-teacher scenario (2026-12-12, the owner: "I goes to school" must be corrected at once).
+"""The grammar-teacher scenario (2026-12-12: "I goes to school" must be corrected at once).
 
 A learner says a short sentence with one common mistake; the digital human's first words should be
 the correction, as soon as the learner stops. One clean sentence is the control: nothing to correct.
 
-    # 1. speak the cases with designed voices, none of them the owner's (needs the GPU)
+    # 1. speak the cases with designed voices, none cloned from a real person (needs the GPU)
     .venv/bin/python -m grammar_bench.teacher synth
     # 2. one session wav for the browser's fake microphone: every case, then a long pause
     .venv/bin/python -m grammar_bench.teacher session --gap 16

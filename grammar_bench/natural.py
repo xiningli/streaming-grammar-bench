@@ -1,4 +1,4 @@
-"""Out-of-distribution test set (ADR-041): errors a learner might really make, written by a
+"""Out-of-distribution test set: errors a learner might really make, written by a
 different generator (Claude Haiku) than the rule-based injector the detectors were trained on,
 plus clean sentences from the same prompt. Labels are audited later by grammar_bench.audit.
 

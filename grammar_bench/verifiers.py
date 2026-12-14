@@ -1,4 +1,4 @@
-"""Streaming verifiers (ADR-041): high-precision, low-recall checks over a growing transcript.
+"""Streaming verifiers: high-precision, low-recall checks over a growing transcript.
 
 The shape, in two vocabularies:
 
