@@ -57,7 +57,7 @@ Verifiers in the table:
 
 ## Data
 
-All in `data/` (CC BY 4.0, see `DATA_LICENSE`). Also prepared as a Hugging Face dataset in `hf/`.
+All in `data/` (CC BY 4.0, see `DATA_LICENSE`). Also on Hugging Face: [xiningli/streaming-grammar-bench](https://huggingface.co/datasets/xiningli/streaming-grammar-bench) (card in `hf/README.md`).
 
 | File | Rows | What |
 |---|---|---|
