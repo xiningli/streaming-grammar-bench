@@ -24,12 +24,12 @@ from typing import Callable
 
 
 LOG = logging.getLogger("mirror.grammar")
-ENABLED = os.environ.get("MIRROR_GRAMMAR", "1") != "0"
+ENABLED = os.environ.get("GRAMMAR_ENABLED", "1") != "0"
 # The streaming half (ADR-042): Flink's monitor flags a prefix and the cloud is asked at once.
-EARLY = os.environ.get("MIRROR_GRAMMAR_EARLY", "1") != "0"
+EARLY = os.environ.get("GRAMMAR_EARLY", "1") != "0"
 EARLY_KEEP_S = 30.0
 # Chosen on the corpus train+dev rows by grammar_bench/confirm.py.
-THRESHOLD = float(os.environ.get("MIRROR_GRAMMAR_THRESHOLD", "0.99"))
+THRESHOLD = float(os.environ.get("GRAMMAR_THRESHOLD", "0.99"))
 MODEL = "claude-haiku-4-5-20251001"
 API_URL = "https://api.anthropic.com/v1/messages"
 MIN_WORDS = 3
