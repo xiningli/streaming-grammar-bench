@@ -1,0 +1,19 @@
+422 utterances whose label the judge confirmed (37 dropped)
+word error rate over the corpus: 1.6%
+clean utterances changed by the ASR: 15/229 = 6.6%
+category             survived  total  rate   transcript == the uncorrupted sentence
+natural                   161    193  83.4%   0
+ALL                       161    193  83.4%
+
+[natural]
+   Are you available for freelance engineering works or consulting services?  ->  Are you available for free lance engineering works or consulting services
+   How you can understand what I am saying to you?  ->  Oh, you can understand what I am saying to you
+   How many peoples have visited you since you was created?  ->  How many people's have visited you since you was created
+
+[clean]
+   Could you explain the difference between frontend and backend development?  ->  Could you explain the difference between front end and back end development
+   What are the best recipes for making traditional Russian borscht at home?  ->  What are the best recipes for making traditional Russian borsht at home
+   Do you prefer working on frontend or backend engineering challenges?  ->  Do you prefer working on front end or back end engineering challenges
+   What programming languages do you recommend for beginners learning to code?  ->  A programming languages do you recommend for beginners learning to code
+   Have you travelled to South America, and what did you enjoy most?  ->  Have you traveled to South America and what did you enjoy most
+   I am interested in fantasy stories with magic and adventure elements.  ->  I'm interested in fantasy stories with magic and adventure elements

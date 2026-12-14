@@ -1,0 +1,50 @@
+{
+ "corpus": {
+  "errors": 111,
+  "clean": 72,
+  "final_only": {
+   "recall": 0.7567567567567568,
+   "false_alarms": 0,
+   "fpr_upper": 0.05065293981139638
+  },
+  "with_early": {
+   "recall": 0.7657657657657657,
+   "false_alarms": 0,
+   "fpr_upper": 0.05065293981139638
+  },
+  "early_used": 48,
+  "early_ready_before_speech_end": 41
+ },
+ "natural": {
+  "errors": 193,
+  "clean": 132,
+  "final_only": {
+   "recall": 0.6321243523316062,
+   "false_alarms": 2,
+   "fpr_upper": 0.05356117050658061
+  },
+  "with_early": {
+   "recall": 0.6321243523316062,
+   "false_alarms": 2,
+   "fpr_upper": 0.05356117050658061
+  },
+  "early_used": 27,
+  "early_ready_before_speech_end": 16
+ },
+ "clean report half": {
+  "errors": 0,
+  "clean": 1696,
+  "final_only": {
+   "recall": null,
+   "false_alarms": 33,
+   "fpr_upper": 0.02719918925139186
+  },
+  "with_early": {
+   "recall": null,
+   "false_alarms": 37,
+   "fpr_upper": 0.0299249484956869
+  },
+  "early_used": 9,
+  "early_ready_before_speech_end": 7
+ }
+}

@@ -1,0 +1,59 @@
+1190 utterances whose label the judge confirmed (6 dropped)
+word error rate over the corpus: 2.6%
+clean utterances changed by the ASR: 34/634 = 5.4%
+category             survived  total  rate   transcript == the uncorrupted sentence
+double_comparative         79     80  98.8%   0
+do_agreement               73     80  91.2%   3
+perfect_form               71     80  88.8%   0
+did_past                   56     67  83.6%   2
+third_person               32     49  65.3%   7
+modal_form                 21     40  52.5%   14
+be_agreement               42     80  52.5%   2
+article                    14     80  17.5%   13
+ALL                       388    556  69.8%
+
+[third_person]
+   He think the sky looks more orange than usual.  ->  You think the sky looks more orange than usual
+   He is watching me with calm eyes, as if he know my thoughts.  ->  He is watching me with calm eyes as if you know my thoughts
+   It feel strange to see the same skyline every day.  ->  It feels strange to see the same skyline every day
+
+[be_agreement]
+   They is hiking in the mountains every weekend.  ->  There's hiking in the mountains every weekend
+   He are learning to play the guitar every Saturday.  ->  Here learning to play the guitar every Saturday
+   He are cooking new dishes from different cultures.  ->  We are cooking new dishes from different cultures
+
+[did_past]
+   Did you heard a song that made you remember a scene in a movie?  ->  Did you hear the song that made you remember a scene in a movie
+   Did you got better at coding after trying real-world problems?  ->  That you got better at coding after trying real world problems
+   Did you heard a film score that made you feel something unexpected?  ->  Did you hear the film score that made you feel something unexpected
+
+[do_agreement]
+   Does you think startups should focus on solving big problems first?  ->  Does he think startups should focus on solving big problems first
+   Do he listen to music while working on side projects?  ->  Do we listen to music while working on side projects
+   Do she spend time with pets during the weekend?  ->  Does she spend time with pets during the weekend
+
+[modal_form]
+   Will I meets someone for coffee on Sunday?  ->  Will I meet someone for coffee on Sunday
+   Should I speaks to the mirror to test its response?  ->  Should I speak to the mirror to test its response
+   Will I spent time reading a book on weekends?  ->  Will I spend time reading a book on weekends
+
+[clean]
+   Will listening to film music help me relax after a stressful day?  ->  We're listening to film music help me relax after a stressful day
+   An app demo revealed how AI makes decisions.  ->  An AP demo revealed how AI makes decisions
+   Does she watch the drawn world breathe with the mirror?  ->  Does she watch the Dron World breathe with the mirror
+   More cores give better performance in multitasking.  ->  More cores give better performance and multitasking
+   Do night markets feel more alive than daytime streets?  ->  The night markets feel more alive than daytime streets
+   I have gone to a festival where music and light danced together.  ->  I have gone to a festival where music and light dance together
+
+[article]
+   Did you read an book that made you think differently about life?  ->  Did you read and book that made you think differently about life
+   An small alley leads to a hidden courtyard with colorful flowers.  ->  And small alley leads to a hidden courtyard with colorful flowers
+   An sudden gust knocked over a small tree.  ->  U and sudden gust knocked over a small tree
+
+[perfect_form]
+   I have saw a poem that felt like a secret shared in silence.  ->  I saw a poem that felt like a secret shared in silence
+   I have wrote user stories that ignored actual user behavior.  ->  I've wrote user stories that ignored actual user behavior
+   I have saw training times increase with more layers.  ->  I have sought training times increase with more layers
+
+[double_comparative]
+   Does it perform more better when cooled actively?  ->  Does it perform or better when cooled actively

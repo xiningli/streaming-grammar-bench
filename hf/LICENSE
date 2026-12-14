@@ -1,0 +1,9 @@
+The files in data/ and results/ (and their copies in hf/) are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2026 Xining Li. Attribution: "Streaming grammar verifier benchmark, Xining Li, 2026".
+
+The sentences were generated with Qwen3-4B (Apache-2.0) and Claude Haiku 4.5; the labels were
+audited with Claude Sonnet; the traces were produced by a streaming speech recognizer from
+synthetic speech. No third-party corpus text is included.
