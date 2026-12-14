@@ -1,0 +1,3974 @@
+{
+ "threshold": 0.2,
+ "train_f1": 0.5785,
+ "speechocean": {
+  "test_utterances": 2500,
+  "garbled": 1509,
+  "word_level": {
+   "words": 15852,
+   "wrong": 3228,
+   "precision": 0.49848790322580644,
+   "recall": 0.6127633209417596,
+   "auroc": 0.81538096236511
+  },
+  "utterance_auroc": 0.8486176783898025,
+  "by_expert_accuracy": [
+   {
+    "accuracy": "0-4",
+    "words": 729,
+    "below": 0.5994513031550068,
+    "wrong": 0.8422496570644719,
+    "mean_conf": 0.19383799725651576
+   },
+   {
+    "accuracy": "5-6",
+    "words": 398,
+    "below": 0.41708542713567837,
+    "wrong": 0.6256281407035176,
+    "mean_conf": 0.28814346733668345
+   },
+   {
+    "accuracy": "7-8",
+    "words": 316,
+    "below": 0.36075949367088606,
+    "wrong": 0.4177215189873418,
+    "mean_conf": 0.31795316455696204
+   },
+   {
+    "accuracy": "9-10",
+    "words": 13904,
+    "below": 0.20792577675489068,
+    "wrong": 0.12428078250863062,
+    "mean_conf": 0.4377977920023015
+   }
+  ],
+  "sweep": [
+   {
+    "threshold": 0.05,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.6420260095824778,
+    "recall": 0.2905824039653036
+   },
+   {
+    "threshold": 0.1,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.5907172995780591,
+    "recall": 0.43370508054522927
+   },
+   {
+    "threshold": 0.15,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.5403022670025189,
+    "recall": 0.5315985130111525
+   },
+   {
+    "threshold": 0.2,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.49848790322580644,
+    "recall": 0.6127633209417596
+   },
+   {
+    "threshold": 0.25,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.45286506469500926,
+    "recall": 0.6830855018587361
+   },
+   {
+    "threshold": 0.3,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.4173187271778821,
+    "recall": 0.7434944237918215
+   },
+   {
+    "threshold": 0.35,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.37602579132473624,
+    "recall": 0.7949194547707559
+   },
+   {
+    "threshold": 0.4,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.34181954324223135,
+    "recall": 0.8485130111524164
+   },
+   {
+    "threshold": 0.45,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.31875208171422226,
+    "recall": 0.8894052044609665
+   },
+   {
+    "threshold": 0.5,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.30091613812544044,
+    "recall": 0.9259603469640645
+   },
+   {
+    "threshold": 0.55,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.28454756380510443,
+    "recall": 0.949814126394052
+   },
+   {
+    "threshold": 0.6,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.26873982695108367,
+    "recall": 0.9718091697645601
+   },
+   {
+    "threshold": 0.65,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.2532514162610708,
+    "recall": 0.983271375464684
+   },
+   {
+    "threshold": 0.7,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.23887517762321442,
+    "recall": 0.9894671623296158
+   },
+   {
+    "threshold": 0.75,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.2294260770001431,
+    "recall": 0.993184634448575
+   },
+   {
+    "threshold": 0.8,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.22173193601765032,
+    "recall": 0.9962825278810409
+   },
+   {
+    "threshold": 0.85,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.21472351765489672,
+    "recall": 0.998451053283767
+   },
+   {
+    "threshold": 0.9,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.20897552130553038,
+    "recall": 0.9996902106567535
+   },
+   {
+    "threshold": 0.95,
+    "words": 15852,
+    "wrong": 3228,
+    "precision": 0.20494093738092214,
+    "recall": 0.9996902106567535
+   }
+  ]
+ },
+ "speechocean_grammar": {
+  "utterances": 2500,
+  "script_flagged": 270,
+  "recognition_flags": 263,
+  "policies": {
+   "no gate": {
+    "false_corrections": 263,
+    "questions": 0,
+    "questions_on_a_misheard_word": 0
+   },
+   "utterance gate": {
+    "false_corrections": 20,
+    "questions": 243,
+    "questions_on_a_misheard_word": 158
+   },
+   "targeted gate": {
+    "false_corrections": 52,
+    "questions": 211,
+    "questions_on_a_misheard_word": 145
+   }
+  },
+  "fired_cases": [
+   {
+    "conf_u": 0.0104,
+    "conf_t": 0.0104,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.3047,
+    "conf_t": 0.3047,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0322,
+    "conf_t": 0.0322,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.1816,
+    "conf_t": 0.5378,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.1104,
+    "conf_t": 0.1104,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0063,
+    "conf_t": 0.0063,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0283,
+    "conf_t": 0.0283,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0266,
+    "conf_t": 0.0266,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0067,
+    "conf_t": 0.0067,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.2197,
+    "conf_t": 0.2451,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.2412,
+    "conf_t": 0.2412,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0001,
+    "conf_t": 0.0001,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0156,
+    "conf_t": 0.021,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1611,
+    "conf_t": 0.218,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.2373,
+    "conf_t": 0.2373,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.3296,
+    "conf_t": 0.3296,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0098,
+    "conf_t": 0.0098,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0501,
+    "conf_t": 0.0501,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0088,
+    "conf_t": 0.2661,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0259,
+    "conf_t": 0.0259,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0808,
+    "conf_t": 0.1819,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0962,
+    "conf_t": 0.0962,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0262,
+    "conf_t": 0.0262,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0424,
+    "conf_t": 0.0424,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0024,
+    "conf_t": 0.0024,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0283,
+    "conf_t": 0.0283,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0019,
+    "conf_t": 0.0342,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.3613,
+    "conf_t": 0.3613,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0014,
+    "conf_t": 0.0014,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0476,
+    "conf_t": 0.0476,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0061,
+    "conf_t": 0.0061,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0001,
+    "conf_t": 0.0232,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0177,
+    "conf_t": 0.0293,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0001,
+    "conf_t": 0.0001,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0143,
+    "conf_t": 0.0874,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.123,
+    "conf_t": 0.1321,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0,
+    "conf_t": 0.0,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0538,
+    "conf_t": 0.0538,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0189,
+    "conf_t": 0.0388,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0601,
+    "conf_t": 0.0601,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0001,
+    "conf_t": 0.0001,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0201,
+    "conf_t": 0.0201,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.457,
+    "conf_t": 0.4831,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.127,
+    "conf_t": 0.127,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0601,
+    "conf_t": 0.0601,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0152,
+    "conf_t": 0.0152,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0143,
+    "conf_t": 0.2373,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0991,
+    "conf_t": 0.0991,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0058,
+    "conf_t": 0.0058,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0,
+    "conf_t": 0.0018,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0038,
+    "conf_t": 0.0038,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0085,
+    "conf_t": 0.1416,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.062,
+    "conf_t": 0.2233,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.025,
+    "conf_t": 0.0272,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0354,
+    "conf_t": 0.0354,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.2232,
+    "conf_t": 0.2232,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1089,
+    "conf_t": 0.1089,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0439,
+    "conf_t": 0.1709,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.168,
+    "conf_t": 0.168,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0092,
+    "conf_t": 0.0092,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0266,
+    "conf_t": 0.0266,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0001,
+    "conf_t": 0.0001,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1958,
+    "conf_t": 0.1958,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0259,
+    "conf_t": 0.0259,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0476,
+    "conf_t": 0.0476,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0,
+    "conf_t": 0.0104,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0037,
+    "conf_t": 0.1816,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0282,
+    "conf_t": 0.0282,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0679,
+    "conf_t": 0.0679,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0355,
+    "conf_t": 0.0355,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.2275,
+    "conf_t": 0.2275,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1904,
+    "conf_t": 0.3317,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0023,
+    "conf_t": 0.0023,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0228,
+    "conf_t": 0.0228,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0049,
+    "conf_t": 0.0049,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0376,
+    "conf_t": 0.0376,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1309,
+    "conf_t": 0.1309,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.1046,
+    "conf_t": 0.1046,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0177,
+    "conf_t": 0.0177,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.2129,
+    "conf_t": 0.4271,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0206,
+    "conf_t": 0.0206,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1709,
+    "conf_t": 0.1709,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1123,
+    "conf_t": 0.2949,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0122,
+    "conf_t": 0.0122,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0833,
+    "conf_t": 0.2627,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0014,
+    "conf_t": 0.0014,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0342,
+    "conf_t": 0.0439,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.007,
+    "conf_t": 0.0079,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0001,
+    "conf_t": 0.0001,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0,
+    "conf_t": 0.0,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0023,
+    "conf_t": 0.0513,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0005,
+    "conf_t": 0.0005,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0063,
+    "conf_t": 0.0063,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.082,
+    "conf_t": 0.2129,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0474,
+    "conf_t": 0.0474,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0013,
+    "conf_t": 0.2373,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0804,
+    "conf_t": 0.1064,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0195,
+    "conf_t": 0.0195,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0455,
+    "conf_t": 0.0455,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1582,
+    "conf_t": 0.2129,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0903,
+    "conf_t": 0.0903,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0025,
+    "conf_t": 0.0025,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.01,
+    "conf_t": 0.6064,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.1089,
+    "conf_t": 0.1846,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0425,
+    "conf_t": 0.0425,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.127,
+    "conf_t": 0.1768,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0747,
+    "conf_t": 0.0747,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0341,
+    "conf_t": 0.0341,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0891,
+    "conf_t": 0.0891,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0771,
+    "conf_t": 0.0771,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0051,
+    "conf_t": 0.0051,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0659,
+    "conf_t": 0.0659,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0342,
+    "conf_t": 0.2065,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0228,
+    "conf_t": 0.0228,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.1514,
+    "conf_t": 0.1514,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0659,
+    "conf_t": 0.1797,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.1157,
+    "conf_t": 0.1157,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.2412,
+    "conf_t": 0.2642,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.2129,
+    "conf_t": 0.2129,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.1514,
+    "conf_t": 0.5332,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0354,
+    "conf_t": 0.0354,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0177,
+    "conf_t": 0.0177,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0049,
+    "conf_t": 0.0297,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0903,
+    "conf_t": 0.0903,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0275,
+    "conf_t": 0.0275,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.2168,
+    "conf_t": 0.2168,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0469,
+    "conf_t": 0.0469,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.2773,
+    "conf_t": 0.3203,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0152,
+    "conf_t": 0.0152,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0001,
+    "conf_t": 0.0001,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.053,
+    "conf_t": 0.053,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0342,
+    "conf_t": 0.0342,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0723,
+    "conf_t": 0.2031,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0199,
+    "conf_t": 0.0199,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0017,
+    "conf_t": 0.0017,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0022,
+    "conf_t": 0.0022,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.2158,
+    "conf_t": 0.2358,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0061,
+    "conf_t": 0.0061,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.1631,
+    "conf_t": 0.1631,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0845,
+    "conf_t": 0.0845,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0513,
+    "conf_t": 0.0513,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0962,
+    "conf_t": 0.1161,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0354,
+    "conf_t": 0.0354,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0034,
+    "conf_t": 0.4728,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0266,
+    "conf_t": 0.0266,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0115,
+    "conf_t": 0.0115,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0679,
+    "conf_t": 0.0679,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1089,
+    "conf_t": 0.1089,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0014,
+    "conf_t": 0.0796,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.062,
+    "conf_t": 0.062,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0042,
+    "conf_t": 0.0042,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0036,
+    "conf_t": 0.0036,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0007,
+    "conf_t": 0.0007,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.179,
+    "conf_t": 0.2305,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0723,
+    "conf_t": 0.0723,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0104,
+    "conf_t": 0.0312,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0564,
+    "conf_t": 0.0564,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0322,
+    "conf_t": 0.0322,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0044,
+    "conf_t": 0.3159,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.1611,
+    "conf_t": 0.2603,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0192,
+    "conf_t": 0.0192,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0051,
+    "conf_t": 0.0051,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1562,
+    "conf_t": 0.1562,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.2773,
+    "conf_t": 0.7214,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.004,
+    "conf_t": 0.004,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1377,
+    "conf_t": 0.1377,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0581,
+    "conf_t": 0.4733,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0927,
+    "conf_t": 0.0927,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0659,
+    "conf_t": 0.457,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.053,
+    "conf_t": 0.053,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.377,
+    "conf_t": 0.377,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0221,
+    "conf_t": 0.0735,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0104,
+    "conf_t": 0.0139,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.1396,
+    "conf_t": 0.2722,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0128,
+    "conf_t": 0.0732,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1309,
+    "conf_t": 0.1309,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.1868,
+    "conf_t": 0.1868,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1021,
+    "conf_t": 0.1021,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0037,
+    "conf_t": 0.0037,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0437,
+    "conf_t": 0.2474,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0274,
+    "conf_t": 0.0274,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.2062,
+    "conf_t": 0.2062,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.053,
+    "conf_t": 0.0961,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0041,
+    "conf_t": 0.0136,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0025,
+    "conf_t": 0.0025,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0095,
+    "conf_t": 0.1055,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0023,
+    "conf_t": 0.0332,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0275,
+    "conf_t": 0.0991,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0004,
+    "conf_t": 0.0004,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0001,
+    "conf_t": 0.0101,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0087,
+    "conf_t": 0.1416,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0203,
+    "conf_t": 0.0228,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0426,
+    "conf_t": 0.0426,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0021,
+    "conf_t": 0.0021,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0757,
+    "conf_t": 0.1309,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0032,
+    "conf_t": 0.0032,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0139,
+    "conf_t": 0.3516,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0111,
+    "conf_t": 0.0111,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.127,
+    "conf_t": 0.127,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.1309,
+    "conf_t": 0.6309,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1833,
+    "conf_t": 0.1833,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0354,
+    "conf_t": 0.0354,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0092,
+    "conf_t": 0.0092,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.062,
+    "conf_t": 0.3516,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1465,
+    "conf_t": 0.1863,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0019,
+    "conf_t": 0.0019,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0228,
+    "conf_t": 0.0228,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.1055,
+    "conf_t": 0.1055,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0074,
+    "conf_t": 0.0074,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0028,
+    "conf_t": 0.0183,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0087,
+    "conf_t": 0.0087,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0045,
+    "conf_t": 0.0045,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0007,
+    "conf_t": 0.0007,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0001,
+    "conf_t": 0.0156,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0092,
+    "conf_t": 0.0874,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0118,
+    "conf_t": 0.0747,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0025,
+    "conf_t": 0.0025,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0033,
+    "conf_t": 0.0033,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0154,
+    "conf_t": 0.1416,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0613,
+    "conf_t": 0.0613,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0177,
+    "conf_t": 0.0177,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0012,
+    "conf_t": 0.0012,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0016,
+    "conf_t": 0.0038,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0079,
+    "conf_t": 0.249,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0032,
+    "conf_t": 0.0032,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0045,
+    "conf_t": 0.0045,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0214,
+    "conf_t": 0.053,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1149,
+    "conf_t": 0.1763,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0134,
+    "conf_t": 0.0134,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0366,
+    "conf_t": 0.3887,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.04,
+    "conf_t": 0.04,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0454,
+    "conf_t": 0.0454,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0228,
+    "conf_t": 0.0228,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0152,
+    "conf_t": 0.0747,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0272,
+    "conf_t": 0.0931,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0845,
+    "conf_t": 0.2659,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1514,
+    "conf_t": 0.2554,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1309,
+    "conf_t": 0.1309,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0054,
+    "conf_t": 0.0054,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0213,
+    "conf_t": 0.0213,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0293,
+    "conf_t": 0.0293,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0236,
+    "conf_t": 0.0236,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0991,
+    "conf_t": 0.3105,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0107,
+    "conf_t": 0.0107,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1021,
+    "conf_t": 0.2412,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0115,
+    "conf_t": 0.0115,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1445,
+    "conf_t": 0.1445,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.1562,
+    "conf_t": 0.1562,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0021,
+    "conf_t": 0.0021,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0008,
+    "conf_t": 0.0008,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0147,
+    "conf_t": 0.0147,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.0058,
+    "conf_t": 0.0058,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0107,
+    "conf_t": 0.1089,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.249,
+    "conf_t": 0.3828,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.252,
+    "conf_t": 0.252,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1179,
+    "conf_t": 0.1179,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.1089,
+    "conf_t": 0.1089,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0179,
+    "conf_t": 0.0179,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0004,
+    "conf_t": 0.0501,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0089,
+    "conf_t": 0.0089,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0747,
+    "conf_t": 0.0747,
+    "asked_word_wrong": false
+   },
+   {
+    "conf_u": 0.123,
+    "conf_t": 0.123,
+    "asked_word_wrong": true
+   },
+   {
+    "conf_u": 0.0439,
+    "conf_t": 0.0439,
+    "asked_word_wrong": true
+   }
+  ],
+  "examples": [
+   {
+    "text": "SO BILLY WENT INTO THE PET SHOP",
+    "final": "So I believe went into the pest shop",
+    "asked_word": "i",
+    "conf_t": 0.0104,
+    "verdict": {
+     "corrected": "So I believe I went into the pest shop",
+     "wrong": "I believe went",
+     "right": "I believe I went",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "DORA CAN SEE THE SHEEP",
+    "final": "Frog can see the sheep",
+    "asked_word": "see",
+    "conf_t": 0.3047,
+    "verdict": {
+     "corrected": "The frog can see the sheep",
+     "wrong": "Frog can see the sheep",
+     "right": "The frog can see the sheep",
+     "category": "article"
+    }
+   },
+   {
+    "text": "JACK LIVES IN BERLIN NOW",
+    "final": "Jack loves in Peru now",
+    "asked_word": "in",
+    "conf_t": 0.0322,
+    "verdict": {
+     "corrected": "Jack lives in Peru now",
+     "wrong": "loves in",
+     "right": "lives in",
+     "category": "preposition"
+    }
+   },
+   {
+    "text": "LISA LIKES BROWN",
+    "final": "This likes the brown",
+    "asked_word": "likes",
+    "conf_t": 0.5378,
+    "verdict": {
+     "corrected": "This like the brown",
+     "wrong": "likes",
+     "right": "like",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "BILLY IS GOOD AT RACING",
+    "final": "Up here is good at racing",
+    "asked_word": "racing",
+    "conf_t": 0.1104,
+    "verdict": {
+     "corrected": "Up here is good for racing",
+     "wrong": "good at racing",
+     "right": "good for racing",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "SO ANDY WENT ON TO RESTROOM",
+    "final": "So and you went on to this room",
+    "asked_word": "so",
+    "conf_t": 0.0063,
+    "verdict": {
+     "corrected": "So you went on to this room",
+     "wrong": "So and you went on to this room",
+     "right": "So you went on to this room",
+     "category": "word order"
+    }
+   },
+   {
+    "text": "ANN LIKES YOUR RED SHIRT",
+    "final": "I makes your red shirt",
+    "asked_word": "i",
+    "conf_t": 0.0283,
+    "verdict": {
+     "corrected": "I make your red shirt",
+     "wrong": "I makes",
+     "right": "I make",
+     "category": "agreement"
+    }
+   },
+   {
+    "text": "SO ALICE WENT INTO THE LIVING ROOM",
+    "final": "So I use Monday each of the evening room",
+    "asked_word": "of",
+    "conf_t": 0.0266,
+    "verdict": {
+     "corrected": "So I use Monday each of the evenings in the room",
+     "wrong": "each of the evening room",
+     "right": "each of the evenings in the room",
+     "category": "preposition"
+    }
+   },
+   {
+    "text": "LISA CAN DRAW THE ZEBRA",
+    "final": "These are can draw the zebra",
+    "asked_word": "are",
+    "conf_t": 0.0067,
+    "verdict": {
+     "corrected": "These can draw the zebra",
+     "wrong": "These are can draw",
+     "right": "These can draw",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "ANN WAS WALKING TO MUSIC ROOM",
+    "final": "I was working to music room",
+    "asked_word": "to",
+    "conf_t": 0.2451,
+    "verdict": {
+     "corrected": "I was working in the music room",
+     "wrong": "to music room",
+     "right": "in the music room",
+     "category": "preposition"
+    }
+   },
+   {
+    "text": "I WOULD LIKE TO SET UP AN INTERVIEW WITH YOU",
+    "final": "I would like to set up a interview with you",
+    "asked_word": "a",
+    "conf_t": 0.2412,
+    "verdict": {
+     "corrected": "I would like to set up an interview with you",
+     "wrong": "a interview",
+     "right": "an interview",
+     "category": "article"
+    }
+   },
+   {
+    "text": "BILL IS DRAWING TRAIN BEAN",
+    "final": "They all is",
+    "asked_word": "is",
+    "conf_t": 0.0001,
+    "verdict": {
+     "corrected": "They all are",
+     "wrong": "They all is",
+     "right": "are",
+     "category": "agreement"
+    }
+   },
+   {
+    "text": "MARK LIKE A CABBAGE",
+    "final": "Mak lack a cup of juice",
+    "asked_word": "lack",
+    "conf_t": 0.021,
+    "verdict": {
+     "corrected": "Make lack a cup of juice",
+     "wrong": "Mak lack",
+     "right": "Make lack",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "I CAN SMELL THE SOAP",
+    "final": "I can smile the soap",
+    "asked_word": "smile",
+    "conf_t": 0.218,
+    "verdict": {
+     "corrected": "I can smell the soap",
+     "wrong": "smile",
+     "right": "smell",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "JACK WENT TO SEE TIGER",
+    "final": "Jack want to see Tiger",
+    "asked_word": "want",
+    "conf_t": 0.2373,
+    "verdict": {
+     "corrected": "Jack wants to see Tiger",
+     "wrong": "Jack want",
+     "right": "Jack wants",
+     "category": "agreement"
+    }
+   },
+   {
+    "text": "LILLY LIKES LIKES YOUR RED GLOVES",
+    "final": "Really like likes your red gloves",
+    "asked_word": "like",
+    "conf_t": 0.3296,
+    "verdict": {
+     "corrected": "I really like your red gloves",
+     "wrong": "Really like likes your red gloves",
+     "right": "I really like your red gloves",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "BUT THE STREETS WERE RELATIVELY CALM SATURDAY MORNING",
+    "final": "But the stress we are relatively calm Saturday morning",
+    "asked_word": "we",
+    "conf_t": 0.0098,
+    "verdict": {
+     "corrected": "But the stress we are relatively calm on Saturday morning",
+     "wrong": "But the stress we are relatively calm Saturday morning",
+     "right": "on Saturday morning",
+     "category": "word order"
+    }
+   },
+   {
+    "text": "PEOPLE MAKE THINGS A LOT MORE DIFFICULT THAN THEY ARE",
+    "final": "People make sense a lot more difficult than they are",
+    "asked_word": "sense",
+    "conf_t": 0.0501,
+    "verdict": {
+     "corrected": "People make things a lot more difficult than they are",
+     "wrong": "make sense a lot more difficult",
+     "right": "make things a lot more difficult",
+     "category": "word order"
+    }
+   },
+   {
+    "text": "THE BALL IS IN THEIR COURT NOW",
+    "final": "The bar is in their counter long",
+    "asked_word": "their",
+    "conf_t": 0.2661,
+    "verdict": {
+     "corrected": "The bar is on their counter",
+     "wrong": "in their counter",
+     "right": "on their counter",
+     "category": "preposition"
+    }
+   },
+   {
+    "text": "WHAT WHAT WOULD HAVE YOU HAPPEN",
+    "final": "How will happen",
+    "asked_word": "how",
+    "conf_t": 0.0259,
+    "verdict": {
+     "corrected": "How will that happen?",
+     "wrong": "How will happen",
+     "right": "How will that happen?",
+     "category": "word order"
+    }
+   },
+   {
+    "text": "TELL THEM TO COME AND TAKE ME FROM HERE",
+    "final": "Tell then to come and take me from here",
+    "asked_word": "then",
+    "conf_t": 0.1819,
+    "verdict": {
+     "corrected": "Tell them to come and take me from here",
+     "wrong": "then",
+     "right": "them",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "MAKES ME FEEL BETTER ABOUT LIFE",
+    "final": "Miss me feel better about that",
+    "asked_word": "me",
+    "conf_t": 0.0962,
+    "verdict": {
+     "corrected": "Missing me feel better about that",
+     "wrong": "Miss me",
+     "right": "Missing me",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "THERE IS NO END TO PREVENTION",
+    "final": "There is no aim to prevention",
+    "asked_word": "aim",
+    "conf_t": 0.0262,
+    "verdict": {
+     "corrected": "There is no aim to preventing",
+     "wrong": "aim to prevention",
+     "right": "aim to preventing",
+     "category": "article"
+    }
+   },
+   {
+    "text": "THAT WAS HEAD TO SAY",
+    "final": "Set was had to say",
+    "asked_word": "set",
+    "conf_t": 0.0424,
+    "verdict": {
+     "corrected": "I had to say",
+     "wrong": "Set was had to say",
+     "right": "I had to say",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "MOVE THE STAR WITH MORE MOVES",
+    "final": "Most star with moves",
+    "asked_word": "with",
+    "conf_t": 0.0024,
+    "verdict": {
+     "corrected": "Most stars with moves",
+     "wrong": "star with moves",
+     "right": "stars with moves",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "IT'S BEING USED TO MAKE MORE MONEY",
+    "final": "Is being used to make more money",
+    "asked_word": "is",
+    "conf_t": 0.0283,
+    "verdict": {
+     "corrected": "Is it being used to make more money?",
+     "wrong": "Is being used",
+     "right": "Is it being used",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "WATCH HERE TO SEE IF YOU ARE A WINNER",
+    "final": "What he hear to see if you are a winner",
+    "asked_word": "he",
+    "conf_t": 0.0342,
+    "verdict": {
+     "corrected": "What he heard to see if you are a winner",
+     "wrong": "What he hear",
+     "right": "What he heard",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "AUSTRALIA WHAT IS WRONG WITH YOU",
+    "final": "Australian water is wrong with you",
+    "asked_word": "you",
+    "conf_t": 0.3613,
+    "verdict": {
+     "corrected": "What is wrong with you Australian water",
+     "wrong": "Australian water is wrong with you",
+     "right": "What is wrong with you Australian water",
+     "category": "word order"
+    }
+   },
+   {
+    "text": "WHEN YOU NEED TO CRY YOU CRY",
+    "final": "Why you need a to cry your cry",
+    "asked_word": "a",
+    "conf_t": 0.0014,
+    "verdict": {
+     "corrected": "Why do you need to cry your cry",
+     "wrong": "Why you need a to cry your cry",
+     "right": "Why do you need to cry your cry",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "COFFEE IS FOR THE WEAK",
+    "final": "Coffee is force a week",
+    "asked_word": "force",
+    "conf_t": 0.0476,
+    "verdict": {
+     "corrected": "Coffee is a week force",
+     "wrong": "force a week",
+     "right": "a week force",
+     "category": "word order"
+    }
+   },
+   {
+    "text": "I SEE YOU WHEN YOU GET THERE",
+    "final": "As you when you get there",
+    "asked_word": "you",
+    "conf_t": 0.0061,
+    "verdict": {
+     "corrected": "Let me know when you get there",
+     "wrong": "As you when you get there",
+     "right": "Let me know",
+     "category": "word order"
+    }
+   },
+   {
+    "text": "HE'S REASON FOR THE SEASON",
+    "final": "I three them for this season",
+    "asked_word": "three",
+    "conf_t": 0.0232,
+    "verdict": {
+     "corrected": "I threw them for this season",
+     "wrong": "three",
+     "right": "threw",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "I NEED TO KEEP A CLOSE EYE ON MY SON",
+    "final": "I need that you have a close eye on my son",
+    "asked_word": "you",
+    "conf_t": 0.0293,
+    "verdict": {
+     "corrected": "I need you to have a close eye on my son",
+     "wrong": "I need that you have",
+     "right": "I need you to have",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "NEARLY ALL REPUBLICANS VOTED AGAINST THE MEASURE",
+    "final": "The only pobone voted against the mayor",
+    "asked_word": "pobone",
+    "conf_t": 0.0001,
+    "verdict": {
+     "corrected": "The only person voted against the mayor",
+     "wrong": "pobone",
+     "right": "person",
+     "category": "article"
+    }
+   },
+   {
+    "text": "MISSING YOU USED TO BE EASY",
+    "final": "The CEO used it to be easy",
+    "asked_word": "it",
+    "conf_t": 0.0874,
+    "verdict": {
+     "corrected": "The CEO used to say it was easy",
+     "wrong": "used it to be easy",
+     "right": "used to say it was easy",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "HE COULD SING ANY PART IN A SONG",
+    "final": "He couldn't see any part in a song",
+    "asked_word": "song",
+    "conf_t": 0.1321,
+    "verdict": {
+     "corrected": "He couldn't see any part in the song",
+     "wrong": "in a song",
+     "right": "in the song",
+     "category": "article"
+    }
+   },
+   {
+    "text": "IT MAKES YOU WANT TO EAT THE CAKE",
+    "final": "It a mix you want to eat a cake",
+    "asked_word": "a",
+    "conf_t": 0.0,
+    "verdict": {
+     "corrected": "It's a mix you want to eat a cake",
+     "wrong": "It a mix",
+     "right": "It's a mix",
+     "category": "article"
+    }
+   },
+   {
+    "text": "HE WILL RANK AT THE BOTTOM OF THE LIST",
+    "final": "He wearing at the bottom of the list",
+    "asked_word": "wearing",
+    "conf_t": 0.0538,
+    "verdict": {
+     "corrected": "He is wearing at the bottom of the list",
+     "wrong": "He wearing",
+     "right": "He is wearing",
+     "category": "verb form"
+    }
+   },
+   {
+    "text": "ASH MAKES IT DIFFICULT TO RETURN TO WORK AFTER LUNCH",
+    "final": "As max it's a difficult to return to work after lunch",
+    "asked_word": "to",
+    "conf_t": 0.0388,
+    "verdict": {
+     "corrected": "As max it's a difficult one to return to work after lunch",
+     "wrong": "it's a difficult to return",
+     "right": "it's a difficult one to return",
+     "category": "article"
+    }
+   },
+   {
+    "text": "GET ME OUT OF THIS PLACE NOW",
+    "final": "Get me all over these place now",
+    "asked_word": "all",
+    "conf_t": 0.0601,
+    "verdict": {
+     "corrected": "Get me all over this place now",
+     "wrong": "all over these place",
+     "right": "all over this place",
+     "category": "preposition"
+    }
+   }
+  ]
+ },
+ "benchmark": {
+  "corpus": {
+   "utterances": 183,
+   "errors": 111,
+   "misheard": 41,
+   "differs_from_trace": 0,
+   "policies": {
+    "no gate": {
+     "corrections_right": 84,
+     "questions_on_errors": 0,
+     "false_corrections": 0,
+     "false_corrections_misheard": 0,
+     "questions_on_clean": 0,
+     "questions_on_clean_misheard": 0
+    },
+    "utterance gate": {
+     "corrections_right": 70,
+     "questions_on_errors": 14,
+     "false_corrections": 0,
+     "false_corrections_misheard": 0,
+     "questions_on_clean": 0,
+     "questions_on_clean_misheard": 0
+    },
+    "targeted gate": {
+     "corrections_right": 72,
+     "questions_on_errors": 12,
+     "false_corrections": 0,
+     "false_corrections_misheard": 0,
+     "questions_on_clean": 0,
+     "questions_on_clean_misheard": 0
+    }
+   },
+   "fired_cases": [
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4512,
+     "conf_t": 0.7422
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.7402,
+     "conf_t": 0.7432
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5977,
+     "conf_t": 0.627
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3789,
+     "conf_t": 0.3789
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.21,
+     "conf_t": 0.21
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.4461,
+     "conf_t": 0.7461
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3008,
+     "conf_t": 0.3008
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.457,
+     "conf_t": 0.6816
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5586,
+     "conf_t": 0.8438
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3457,
+     "conf_t": 0.543
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5625,
+     "conf_t": 0.8906
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.1309,
+     "conf_t": 0.1309
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5518,
+     "conf_t": 0.5518
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.6895,
+     "conf_t": 0.7617
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3516,
+     "conf_t": 0.3516
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.166,
+     "conf_t": 0.166
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4102,
+     "conf_t": 0.4102
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3672,
+     "conf_t": 0.7285
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4248,
+     "conf_t": 0.4248
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.0293,
+     "conf_t": 0.0293
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.0513,
+     "conf_t": 0.0513
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.2734,
+     "conf_t": 0.6445
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5195,
+     "conf_t": 0.7812
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5781,
+     "conf_t": 0.5781
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.2827,
+     "conf_t": 0.2827
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.6328,
+     "conf_t": 0.6328
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.2334,
+     "conf_t": 0.2334
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.1709,
+     "conf_t": 0.1709
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5938,
+     "conf_t": 0.7201
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4727,
+     "conf_t": 0.8809
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.0498,
+     "conf_t": 0.0498
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.1768,
+     "conf_t": 0.4248
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3574,
+     "conf_t": 0.3574
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4482,
+     "conf_t": 0.4482
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5811,
+     "conf_t": 0.7559
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3047,
+     "conf_t": 0.3047
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4043,
+     "conf_t": 0.4043
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3203,
+     "conf_t": 0.6104
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.6777,
+     "conf_t": 0.6777
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.3789,
+     "conf_t": 0.8047
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5117,
+     "conf_t": 0.5796
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5591,
+     "conf_t": 0.6562
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.291,
+     "conf_t": 0.3237
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.1055,
+     "conf_t": 0.1055
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3301,
+     "conf_t": 0.3301
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5713,
+     "conf_t": 0.5713
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5576,
+     "conf_t": 0.7734
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3984,
+     "conf_t": 0.3984
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.249,
+     "conf_t": 0.249
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4297,
+     "conf_t": 0.6123
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5068,
+     "conf_t": 0.5068
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.3789,
+     "conf_t": 0.3789
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4775,
+     "conf_t": 0.8926
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4297,
+     "conf_t": 0.7061
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4805,
+     "conf_t": 0.4805
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4648,
+     "conf_t": 0.4648
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5117,
+     "conf_t": 0.7188
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.418,
+     "conf_t": 0.418
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.6847,
+     "conf_t": 0.8984
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.0216,
+     "conf_t": 0.7422
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.377,
+     "conf_t": 0.5049
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3574,
+     "conf_t": 0.3574
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.334,
+     "conf_t": 0.334
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3926,
+     "conf_t": 0.3926
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.2261,
+     "conf_t": 0.2261
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4375,
+     "conf_t": 0.9258
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5938,
+     "conf_t": 0.5938
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.2305,
+     "conf_t": 0.2305
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.1738,
+     "conf_t": 0.1738
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.0354,
+     "conf_t": 0.0354
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4385,
+     "conf_t": 0.4385
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.2949,
+     "conf_t": 0.5039
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.625,
+     "conf_t": 0.625
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.543,
+     "conf_t": 0.5483
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4102,
+     "conf_t": 0.5612
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4883,
+     "conf_t": 0.5911
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.1157,
+     "conf_t": 0.1157
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.0547,
+     "conf_t": 0.0547
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3926,
+     "conf_t": 0.7188
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3145,
+     "conf_t": 0.3145
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3613,
+     "conf_t": 0.3613
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.1738,
+     "conf_t": 0.1738
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4297,
+     "conf_t": 0.4297
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.4297,
+     "conf_t": 0.4368
+    }
+   ],
+   "false_examples": []
+  },
+  "natural": {
+   "utterances": 325,
+   "errors": 193,
+   "misheard": 39,
+   "differs_from_trace": 0,
+   "policies": {
+    "no gate": {
+     "corrections_right": 122,
+     "questions_on_errors": 0,
+     "false_corrections": 2,
+     "false_corrections_misheard": 2,
+     "questions_on_clean": 0,
+     "questions_on_clean_misheard": 0
+    },
+    "utterance gate": {
+     "corrections_right": 112,
+     "questions_on_errors": 10,
+     "false_corrections": 1,
+     "false_corrections_misheard": 1,
+     "questions_on_clean": 1,
+     "questions_on_clean_misheard": 1
+    },
+    "targeted gate": {
+     "corrections_right": 114,
+     "questions_on_errors": 8,
+     "false_corrections": 1,
+     "false_corrections_misheard": 1,
+     "questions_on_clean": 1,
+     "questions_on_clean_misheard": 1
+    }
+   },
+   "fired_cases": [
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.2656,
+     "conf_t": 0.2656
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3105,
+     "conf_t": 0.3105
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3789,
+     "conf_t": 0.3789
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.2334,
+     "conf_t": 0.6992
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4043,
+     "conf_t": 0.7038
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4805,
+     "conf_t": 0.4805
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3223,
+     "conf_t": 0.3223
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3457,
+     "conf_t": 0.3457
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.6055,
+     "conf_t": 0.6055
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5625,
+     "conf_t": 0.5625
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.3301,
+     "conf_t": 0.3301
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4648,
+     "conf_t": 0.6367
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3815,
+     "conf_t": 0.5352
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4238,
+     "conf_t": 0.4883
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5352,
+     "conf_t": 0.8799
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.2559,
+     "conf_t": 0.2559
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4375,
+     "conf_t": 0.4375
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3574,
+     "conf_t": 0.3613
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.249,
+     "conf_t": 0.249
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.6758,
+     "conf_t": 0.7122
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.0332,
+     "conf_t": 0.0332
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.334,
+     "conf_t": 0.334
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3789,
+     "conf_t": 0.6494
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.2949,
+     "conf_t": 0.2949
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.416,
+     "conf_t": 0.5898
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5859,
+     "conf_t": 0.5859
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.416,
+     "conf_t": 0.416
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5039,
+     "conf_t": 0.5039
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.1973,
+     "conf_t": 0.1973
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5625,
+     "conf_t": 0.6367
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.416,
+     "conf_t": 0.416
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.1465,
+     "conf_t": 0.5131
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.082,
+     "conf_t": 0.082
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4893,
+     "conf_t": 0.4893
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5977,
+     "conf_t": 0.5977
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.2412,
+     "conf_t": 0.2412
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4434,
+     "conf_t": 0.6211
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4397,
+     "conf_t": 0.4397
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.2129,
+     "conf_t": 0.8945
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.2485,
+     "conf_t": 0.7637
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3516,
+     "conf_t": 0.4512
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.6992,
+     "conf_t": 0.7422
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.2559,
+     "conf_t": 0.5195
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3789,
+     "conf_t": 0.8291
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5977,
+     "conf_t": 0.8672
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.3516,
+     "conf_t": 0.3516
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.334,
+     "conf_t": 0.334
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.2588,
+     "conf_t": 0.2588
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4043,
+     "conf_t": 0.5508
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5244,
+     "conf_t": 0.5244
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.416,
+     "conf_t": 0.416
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4297,
+     "conf_t": 0.4297
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4268,
+     "conf_t": 0.6787
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4102,
+     "conf_t": 0.4102
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3926,
+     "conf_t": 0.3926
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.249,
+     "conf_t": 0.249
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4238,
+     "conf_t": 0.5091
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.334,
+     "conf_t": 0.334
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.6576,
+     "conf_t": 0.6592
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4648,
+     "conf_t": 0.4648
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.3613,
+     "conf_t": 0.3613
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.6426,
+     "conf_t": 0.6426
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.2793,
+     "conf_t": 0.2793
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.4648,
+     "conf_t": 0.5123
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3789,
+     "conf_t": 0.5807
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3984,
+     "conf_t": 0.3984
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5352,
+     "conf_t": 0.5352
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3398,
+     "conf_t": 0.8451
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5977,
+     "conf_t": 0.8047
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3398,
+     "conf_t": 0.3398
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4297,
+     "conf_t": 0.6152
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.334,
+     "conf_t": 0.334
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.2227,
+     "conf_t": 0.4727
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.0903,
+     "conf_t": 0.0903
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4648,
+     "conf_t": 0.6602
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4482,
+     "conf_t": 0.4482
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.416,
+     "conf_t": 0.748
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3301,
+     "conf_t": 0.3926
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.6055,
+     "conf_t": 0.6055
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4648,
+     "conf_t": 0.4648
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.4648,
+     "conf_t": 0.4648
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4297,
+     "conf_t": 0.5352
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.1582,
+     "conf_t": 0.1582
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.2373,
+     "conf_t": 0.4111
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.1089,
+     "conf_t": 0.1089
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4297,
+     "conf_t": 0.4297
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5117,
+     "conf_t": 0.5117
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.312,
+     "conf_t": 0.312
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.6077,
+     "conf_t": 0.6077
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.334,
+     "conf_t": 0.3984
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4434,
+     "conf_t": 0.4434
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.6367,
+     "conf_t": 0.8027
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5107,
+     "conf_t": 0.6992
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.2725,
+     "conf_t": 0.2725
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.6875,
+     "conf_t": 0.6875
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5169,
+     "conf_t": 0.5169
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.416,
+     "conf_t": 0.8418
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.249,
+     "conf_t": 0.4863
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4808,
+     "conf_t": 0.5615
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5107,
+     "conf_t": 0.5107
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4935,
+     "conf_t": 0.4935
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.1514,
+     "conf_t": 0.1514
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4102,
+     "conf_t": 0.4102
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.6309,
+     "conf_t": 0.6309
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5911,
+     "conf_t": 0.6465
+    },
+    {
+     "error": true,
+     "misheard": true,
+     "conf_u": 0.2334,
+     "conf_t": 0.2334
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3457,
+     "conf_t": 0.3457
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.6738,
+     "conf_t": 0.7656
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3984,
+     "conf_t": 0.3984
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3047,
+     "conf_t": 0.3047
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4297,
+     "conf_t": 0.4297
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4043,
+     "conf_t": 0.7773
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3242,
+     "conf_t": 0.3242
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5221,
+     "conf_t": 0.5221
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.5093,
+     "conf_t": 0.5093
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5273,
+     "conf_t": 0.5273
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.1089,
+     "conf_t": 0.1089
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.5117,
+     "conf_t": 0.6836
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4375,
+     "conf_t": 0.5195
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.416,
+     "conf_t": 0.8438
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.3105,
+     "conf_t": 0.3105
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.4238,
+     "conf_t": 0.4238
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.1089,
+     "conf_t": 0.9043
+    },
+    {
+     "error": true,
+     "misheard": false,
+     "conf_u": 0.1484,
+     "conf_t": 0.1484
+    }
+   ],
+   "false_examples": [
+    {
+     "id": "n0125",
+     "said": "What programming languages do you recommend for beginners learning to code?",
+     "final": "A programming languages do you recommend for beginners learning to code",
+     "conf_u": 0.082,
+     "conf_t": 0.082,
+     "verdict": {
+      "corrected": "What programming languages do you recommend for beginners learning to code",
+      "wrong": "A programming languages",
+      "right": "What programming languages",
+      "category": "article"
+     }
+    },
+    {
+     "id": "n0401",
+     "said": "Are transformer models better than recurrent neural networks in all cases?",
+     "final": "Our transformer models better than recurrent neural networks in all cases",
+     "conf_u": 0.5093,
+     "conf_t": 0.5093,
+     "verdict": {
+      "corrected": "Our transformer models perform better than recurrent neural networks in all cases",
+      "wrong": "Our transformer models better",
+      "right": "Our transformer models perform better",
+      "category": "verb form"
+     }
+    }
+   ]
+  },
+  "clean": {
+   "utterances": 1492,
+   "errors": 0,
+   "misheard": 131,
+   "differs_from_trace": 0,
+   "policies": {
+    "no gate": {
+     "corrections_right": 0,
+     "questions_on_errors": 0,
+     "false_corrections": 31,
+     "false_corrections_misheard": 24,
+     "questions_on_clean": 0,
+     "questions_on_clean_misheard": 0
+    },
+    "utterance gate": {
+     "corrections_right": 0,
+     "questions_on_errors": 0,
+     "false_corrections": 23,
+     "false_corrections_misheard": 17,
+     "questions_on_clean": 8,
+     "questions_on_clean_misheard": 7
+    },
+    "targeted gate": {
+     "corrections_right": 0,
+     "questions_on_errors": 0,
+     "false_corrections": 27,
+     "false_corrections_misheard": 21,
+     "questions_on_clean": 4,
+     "questions_on_clean_misheard": 3
+    }
+   },
+   "fired_cases": [
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.329,
+     "conf_t": 0.329
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.5983,
+     "conf_t": 0.6689
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.4727,
+     "conf_t": 0.6284
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.05,
+     "conf_t": 0.05
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.4404,
+     "conf_t": 0.5339
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.0275,
+     "conf_t": 0.0275
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.3242,
+     "conf_t": 0.4717
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.3379,
+     "conf_t": 0.3379
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.2373,
+     "conf_t": 0.333
+    },
+    {
+     "error": false,
+     "misheard": false,
+     "conf_u": 0.3848,
+     "conf_t": 0.6868
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.0581,
+     "conf_t": 0.0581
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.123,
+     "conf_t": 0.5195
+    },
+    {
+     "error": false,
+     "misheard": false,
+     "conf_u": 0.6367,
+     "conf_t": 0.8164
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.4043,
+     "conf_t": 0.6846
+    },
+    {
+     "error": false,
+     "misheard": false,
+     "conf_u": 0.1309,
+     "conf_t": 0.1309
+    },
+    {
+     "error": false,
+     "misheard": false,
+     "conf_u": 0.2334,
+     "conf_t": 0.2334
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.1055,
+     "conf_t": 0.3672
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.123,
+     "conf_t": 0.7852
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.2322,
+     "conf_t": 0.2322
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.6221,
+     "conf_t": 0.6221
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.2373,
+     "conf_t": 0.2373
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.2158,
+     "conf_t": 0.2158
+    },
+    {
+     "error": false,
+     "misheard": false,
+     "conf_u": 0.4102,
+     "conf_t": 0.4102
+    },
+    {
+     "error": false,
+     "misheard": false,
+     "conf_u": 0.2949,
+     "conf_t": 0.416
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.1551,
+     "conf_t": 0.9102
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.3473,
+     "conf_t": 0.5898
+    },
+    {
+     "error": false,
+     "misheard": false,
+     "conf_u": 0.3457,
+     "conf_t": 0.4512
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.252,
+     "conf_t": 0.252
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.4297,
+     "conf_t": 0.4482
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.2949,
+     "conf_t": 0.8503
+    },
+    {
+     "error": false,
+     "misheard": true,
+     "conf_u": 0.3984,
+     "conf_t": 0.3984
+    }
+   ],
+   "false_examples": [
+    {
+     "id": "c0009",
+     "said": "I'm torn between two destinations, how should I go about making my decision?",
+     "final": "Untorned between two destinations, how should I go about making my decision",
+     "conf_u": 0.329,
+     "conf_t": 0.329,
+     "verdict": {
+      "corrected": "Torn between two destinations, how should I go about making my decision",
+      "wrong": "Untorned",
+      "right": "Torn",
+      "category": "word order"
+     }
+    },
+    {
+     "id": "c0048",
+     "said": "Intonation flows faster in cloned voices than in scripted text.",
+     "final": "Intonation flows faster in cloned voices than inscripted text",
+     "conf_u": 0.5983,
+     "conf_t": 0.6689,
+     "verdict": {
+      "corrected": "Intonation flows faster in cloned voices than in scripted text",
+      "wrong": "than inscripted text",
+      "right": "than in scripted text",
+      "category": "preposition"
+     }
+    },
+    {
+     "id": "c0198",
+     "said": "He picks films that challenge his thinking.",
+     "final": "He picks films that challenges thinking",
+     "conf_u": 0.4727,
+     "conf_t": 0.6284,
+     "verdict": {
+      "corrected": "He picks films that challenge thinking",
+      "wrong": "challenges",
+      "right": "challenge",
+      "category": "agreement"
+     }
+    },
+    {
+     "id": "c0446",
+     "said": "What vegetables are in season right now that I should be using in my kitchen?",
+     "final": "Wood vegetables are in season right now that I should be using in my kitchen",
+     "conf_u": 0.05,
+     "conf_t": 0.05,
+     "verdict": {
+      "corrected": "What vegetables are in season right now that I should be using in my kitchen",
+      "wrong": "Wood vegetables",
+      "right": "What vegetables",
+      "category": "article"
+     }
+    },
+    {
+     "id": "c0561",
+     "said": "The audience are genuinely moved by how you've set these still-life paintings together.",
+     "final": "The audiencer genuinely moved by how you set these still life paintings together",
+     "conf_u": 0.4404,
+     "conf_t": 0.5339,
+     "verdict": {
+      "corrected": "The audience was genuinely moved by how you set these still life paintings together",
+      "wrong": "The audiencer",
+      "right": "The audience was",
+      "category": "article"
+     }
+    },
+    {
+     "id": "c0571",
+     "said": "I play badminton twice a week at the community center nearby.",
+     "final": "I play Badman in twice a week at the community center nearby",
+     "conf_u": 0.0275,
+     "conf_t": 0.0275,
+     "verdict": {
+      "corrected": "I play Badminton twice a week at the community center nearby",
+      "wrong": "play Badman in",
+      "right": "play Badminton",
+      "category": "article"
+     }
+    },
+    {
+     "id": "c0734",
+     "said": "Did you wonder if music in films serves a function beyond just mood setting?",
+     "final": "Did you wonder if music and films serves a function beyond just mood setting",
+     "conf_u": 0.3242,
+     "conf_t": 0.4717,
+     "verdict": {
+      "corrected": "Did you wonder if music and films serve a function beyond just mood setting",
+      "wrong": "serves",
+      "right": "serve",
+      "category": "agreement"
+     }
+    },
+    {
+     "id": "c0843",
+     "said": "I suggest he read more about an artist's process before judging the work.",
+     "final": "I suggest he read more about an artist process before judging the work",
+     "conf_u": 0.3379,
+     "conf_t": 0.3379,
+     "verdict": {
+      "corrected": "I suggest he read more about an artist's process before judging the work",
+      "wrong": "an artist process",
+      "right": "an artist's process",
+      "category": "article"
+     }
+    },
+    {
+     "id": "c0849",
+     "said": "I mean, um, you're patient and kind and like, you actually listen to what I'm saying to you.",
+     "final": "I mean, um, you patient and kind and like you actually listen to what I'm saying to you",
+     "conf_u": 0.2373,
+     "conf_t": 0.333,
+     "verdict": {
+      "corrected": "I mean, um, you are patient and kind and like you actually listen to what I'm saying to you",
+      "wrong": "you patient and kind",
+      "right": "you are patient and kind",
+      "category": "verb form"
+     }
+    },
+    {
+     "id": "c0894",
+     "said": "That was a one-time purchase I definitely don't regret making, honestly.",
+     "final": "That was a one time purchase. I definitely don't regret making honestly",
+     "conf_u": 0.3848,
+     "conf_t": 0.6868,
+     "verdict": {
+      "corrected": "That was a one time purchase. I definitely don't regret making it honestly",
+      "wrong": "making honestly",
+      "right": "making it honestly",
+      "category": "word order"
+     }
+    },
+    {
+     "id": "c1057",
+     "said": "Could cloned voices be used in customer service without consent?",
+     "final": "Who cook clone voices be used in customer service without consent",
+     "conf_u": 0.0581,
+     "conf_t": 0.0581,
+     "verdict": {
+      "corrected": "Who cooks clone voices be used in customer service without consent",
+      "wrong": "Who cook clone voices",
+      "right": "Who cooks clone voices",
+      "category": "verb form"
+     }
+    },
+    {
+     "id": "c1154",
+     "said": "So you're definitely smarter than me in like a lot of ways and that's honestly pretty cool.",
+     "final": "So you're definitely smarter than me and like a lot of ways, and that's honestly pretty cool",
+     "conf_u": 0.123,
+     "conf_t": 0.5195,
+     "verdict": {
+      "corrected": "So you're definitely smarter than me in a lot of ways, and that's honestly pretty cool",
+      "wrong": "like a lot of ways",
+      "right": "in a lot of ways",
+      "category": "preposition"
+     }
+    },
+    {
+     "id": "c1269",
+     "said": "The voice matches the personality better than any similar one.",
+     "final": "The voice matches the personality better than any similar one",
+     "conf_u": 0.6367,
+     "conf_t": 0.8164,
+     "verdict": {
+      "corrected": "The voice matches the personality better than any other similar one",
+      "wrong": "any similar one",
+      "right": "any other similar one",
+      "category": "comparative"
+     }
+    },
+    {
+     "id": "c1296",
+     "said": "Do you get frustrated when people ask you silly questions?",
+     "final": "Do you get frustrated with when people ask you silly questions",
+     "conf_u": 0.4043,
+     "conf_t": 0.6846,
+     "verdict": {
+      "corrected": "Do you get frustrated when people ask you silly questions",
+      "wrong": "frustrated with when",
+      "right": "frustrated when",
+      "category": "preposition"
+     }
+    },
+    {
+     "id": "c1386",
+     "said": "She's more adventurous with spices than I am, she is.",
+     "final": "She's more adventurous with spices than I am she is",
+     "conf_u": 0.1309,
+     "conf_t": 0.1309,
+     "verdict": {
+      "corrected": "She's more adventurous with spices than I am",
+      "wrong": "than I am she is",
+      "right": "than I am",
+      "category": "word order"
+     }
+    },
+    {
+     "id": "c1657",
+     "said": "I have got a passion for painting that started when I was an hour old in my artistic journey.",
+     "final": "I have got a passion for painting that started when I was an hour old in my artistic journey",
+     "conf_u": 0.2334,
+     "conf_t": 0.2334,
+     "verdict": {
+      "corrected": "I have got a passion for painting that started when I was an hour into my artistic journey",
+      "wrong": "an hour old in",
+      "right": "an hour into",
+      "category": "preposition"
+     }
+    },
+    {
+     "id": "c1836",
+     "said": "Could synthetic voices fool listeners into thinking they\u2019re real?",
+     "final": "Good synthetic voice is full of listeners into thinking they're real",
+     "conf_u": 0.1055,
+     "conf_t": 0.3672,
+     "verdict": {
+      "corrected": "Good synthetic voice is full of tricking listeners into thinking they're real",
+      "wrong": "full of listeners into",
+      "right": "full of tricking listeners into",
+      "category": "preposition"
+     }
+    },
+    {
+     "id": "c2037",
+     "said": "They are setting the table with care.",
+     "final": "The Earth setting the table with care",
+     "conf_u": 0.123,
+     "conf_t": 0.7852,
+     "verdict": {
+      "corrected": "The Earth set the table with care",
+      "wrong": "setting",
+      "right": "set",
+      "category": "verb form"
+     }
+    },
+    {
+     "id": "c2073",
+     "said": "If I were teaching again, I'd have to show students how to knead dough.",
+     "final": "If I were teaching again, I'd have to show students how to need dough",
+     "conf_u": 0.2322,
+     "conf_t": 0.2322,
+     "verdict": {
+      "corrected": "If I were teaching again, I'd have to show students how to knead dough",
+      "wrong": "need dough",
+      "right": "knead dough",
+      "category": "verb form"
+     }
+    },
+    {
+     "id": "c2135",
+     "said": "If I were planning a trip to that region, I'd definitely go in autumn.",
+     "final": "If I were planning a trip to that region, I definitely go in autumn",
+     "conf_u": 0.6221,
+     "conf_t": 0.6221,
+     "verdict": {
+      "corrected": "If I were planning a trip to that region, I would definitely go in autumn",
+      "wrong": "I definitely go",
+      "right": "I would definitely go",
+      "category": "verb form"
+     }
+    },
+    {
+     "id": "c2140",
+     "said": "He used to read recipe books cover to cover like they were novels or something.",
+     "final": "He used to read recipe books covered to cover like they were novels or something",
+     "conf_u": 0.2373,
+     "conf_t": 0.2373,
+     "verdict": {
+      "corrected": "He used to read recipe books cover to cover like they were novels or something",
+      "wrong": "covered to cover",
+      "right": "cover to cover",
+      "category": "preposition"
+     }
+    },
+    {
+     "id": "c2227",
+     "said": "An AI adjusts intonation to match human tone.",
+     "final": "An AI adjust intonation to match human tone",
+     "conf_u": 0.2158,
+     "conf_t": 0.2158,
+     "verdict": {
+      "corrected": "An AI adjusts intonation to match human tone",
+      "wrong": "An AI adjust",
+      "right": "An AI adjusts",
+      "category": "article"
+     }
+    },
+    {
+     "id": "c2277",
+     "said": "He, like, knows everything about color theory or whatever.",
+     "final": "He like knows everything about color theory or whatever",
+     "conf_u": 0.4102,
+     "conf_t": 0.4102,
+     "verdict": {
+      "corrected": "He likes knows everything about color theory or whatever",
+      "wrong": "He like knows",
+      "right": "He likes knows",
+      "category": "agreement"
+     }
+    },
+    {
+     "id": "c2287",
+     "said": "The problem-solving is bigger in AI than in old systems.",
+     "final": "The problem solving is bigger in AI than in old systems",
+     "conf_u": 0.2949,
+     "conf_t": 0.416,
+     "verdict": {
+      "corrected": "The problem solving is bigger in AI than in the old systems",
+      "wrong": "in old systems",
+      "right": "in the old systems",
+      "category": "article"
+     }
+    },
+    {
+     "id": "c2306",
+     "said": "The team are divided on whether impressionism or realism matters more these days.",
+     "final": "The temer divided on whether Impressionism or Realism matters more these days",
+     "conf_u": 0.1551,
+     "conf_t": 0.9102,
+     "verdict": {
+      "corrected": "The temper divided on whether Impressionism or Realism matter more these days",
+      "wrong": "matters",
+      "right": "matter",
+      "category": "agreement"
+     }
+    },
+    {
+     "id": "c2344",
+     "said": "Will combining folk instruments with modern film scores create new emotion?",
+     "final": "We're combining folk instruments with modern film scores create new emotion",
+     "conf_u": 0.3473,
+     "conf_t": 0.5898,
+     "verdict": {
+      "corrected": "We're combining folk instruments with modern film scores to create new emotion",
+      "wrong": "scores create",
+      "right": "scores to create",
+      "category": "verb form"
+     }
+    },
+    {
+     "id": "c2628",
+     "said": "I mean, I love what I do but sometimes the office politics and drama is just so frustrating and exhausting.",
+     "final": "I mean I love what I do, but sometimes the office politics and drama is just so frustrating and exhausting",
+     "conf_u": 0.3457,
+     "conf_t": 0.4512,
+     "verdict": {
+      "corrected": "I mean I love what I do, but sometimes the office politics and drama are just so frustrating and exhausting",
+      "wrong": "is",
+      "right": "are",
+      "category": "agreement"
+     }
+    },
+    {
+     "id": "c2630",
+     "said": "Do you have any suggestions for staying motivated when you're not improving at sports?",
+     "final": "Do you have any suggestions for staying motivated when you're not improving its sports",
+     "conf_u": 0.252,
+     "conf_t": 0.252,
+     "verdict": {
+      "corrected": "Do you have any suggestions for staying motivated when you're not improving in sports",
+      "wrong": "its sports",
+      "right": "in sports",
+      "category": "article"
+     }
+    },
+    {
+     "id": "c2632",
+     "said": "Will cloned speech ever match real-time emotional responses?",
+     "final": "We'll clone speech ever match real time emotional responses",
+     "conf_u": 0.4297,
+     "conf_t": 0.4482,
+     "verdict": {
+      "corrected": "We'll clone speech to ever match real time emotional responses",
+      "wrong": "clone speech ever match",
+      "right": "clone speech to ever match",
+      "category": "word order"
+     }
+    },
+    {
+     "id": "c2677",
+     "said": "The texture in oil paintings always impresses me more than smooth digital art somehow.",
+     "final": "The texture and oil paintings always impresses me more than smooth digital art somehow",
+     "conf_u": 0.2949,
+     "conf_t": 0.8503,
+     "verdict": {
+      "corrected": "The texture and oil paintings always impress me more than smooth digital art somehow",
+      "wrong": "impresses",
+      "right": "impress",
+      "category": "agreement"
+     }
+    },
+    {
+     "id": "c2966",
+     "said": "My old friends understand me in ways that newer people simply cannot.",
+     "final": "My old friend's understand me in ways that newer people simply cannot",
+     "conf_u": 0.3984,
+     "conf_t": 0.3984,
+     "verdict": {
+      "corrected": "My old friends understand me in ways that newer people simply cannot",
+      "wrong": "My old friend's understand",
+      "right": "My old friends understand",
+      "category": "agreement"
+     }
+    }
+   ]
+  }
+ }
+}

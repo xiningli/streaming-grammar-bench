@@ -1,0 +1,37 @@
+set,model,layers_removed,metric,value
+corpus,pruned,0,recall,0.7207
+corpus,pruned,4,recall,0.6937
+corpus,pruned,8,recall,0.7387
+corpus,pruned,12,recall,0.4054
+corpus,"healed, KL",0,recall,0.7207
+corpus,"healed, KL",8,recall,0.6396
+corpus,"healed, KL",12,recall,0.6126
+corpus,"healed, KL",16,recall,0.7297
+corpus,"healed, margin",0,recall,0.7207
+corpus,"healed, margin",8,recall,0.7297
+corpus,"healed, margin",12,recall,0.7207
+corpus,"healed, margin",16,recall,0.7297
+natural,pruned,0,recall,0.5959
+natural,pruned,4,recall,0.5959
+natural,pruned,8,recall,0.7202
+natural,pruned,12,recall,0.2021
+natural,"healed, KL",0,recall,0.5959
+natural,"healed, KL",8,recall,0.2642
+natural,"healed, KL",12,recall,0.1813
+natural,"healed, KL",16,recall,0.3161
+natural,"healed, margin",0,recall,0.5959
+natural,"healed, margin",8,recall,0.5803
+natural,"healed, margin",12,recall,0.5544
+natural,"healed, margin",16,recall,0.5803
+clean,pruned,0,fpr,0.0807
+clean,pruned,4,fpr,0.0811
+clean,pruned,8,fpr,0.1011
+clean,pruned,12,fpr,0.0207
+clean,"healed, KL",0,fpr,0.0807
+clean,"healed, KL",8,fpr,0.0438
+clean,"healed, KL",12,fpr,0.0251
+clean,"healed, KL",16,fpr,0.0427
+clean,"healed, margin",0,fpr,0.0807
+clean,"healed, margin",8,fpr,0.0753
+clean,"healed, margin",12,fpr,0.0719
+clean,"healed, margin",16,fpr,0.0756

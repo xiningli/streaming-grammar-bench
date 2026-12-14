@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\graphicspath{{../results/figures/}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small}
+\input{numbers}
+
+\title{Ask Before You Correct: Recognizer Confidence and Depth Pruning\\for Real-Time Spoken Grammar Feedback}
+\author{Xining Li}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A spoken grammar tutor that corrects a learner in real time has two ways to be wrong: the
+learner's sentence may be grammatical, or the recognizer may have misheard it. We use the word
+confidences that a streaming RNN-T recognizer already computes to turn a correction into a
+question (``Did you say \emph{X}?'') when any word was poorly heard.
+On SpeechOcean762, real non-native read speech scored word by word by experts, confidence
+separates misrecognized words with AUROC \WordAuroc{} and garbled utterances with AUROC
+\UttAuroc{}. A deployed corrector (a Qwen3-4B probe confirmed by a cloud model) wrongly
+corrects \SOFlagRate{} of the grammatical utterances there, every time because of
+misrecognition; with a threshold fitted on the training half the gate turns \SOUttRemoved{}
+of these into questions, leaving \SOUttLeftRate{}. On synthesized speech the gate keeps
+\BenchKeptUtt{} of the right corrections but removes few false ones: synthesized voices are
+misheard confidently, and homophones are invisible to confidence.
+We also cut the verifier itself. Removing the 16 least influential of its 36 layers and healing
+with LoRA by distilling the full probe's Yes--No logit margin matches the full probe on natural
+learner errors at a 5\% false-alarm budget (recall \OpPSixteenMFive{} vs.\ \OpFullFive{},
+difference \OpPSixteenMFiveDiffCI{}) at \MsSixteenM{}~ms instead of \MsZero{}~ms per prefix;
+distilling probabilities with KL, the usual choice, does not (\OpPSixteenHFive{}), because the
+operating threshold lies where $P(\text{Yes})$ is within $10^{-7}$ of 1. We release the
+confidence data, code and all results.
+\end{abstract}
+
+\section{Introduction}
+A conversational English tutor that points out a grammar mistake while the learner is still
+speaking must be right when it interrupts. Our earlier benchmark
+(\emph{streaming-grammar-bench}) measured how early and how reliably a verifier can tell,
+from the growing transcript of a streaming recognizer, that a spoken sentence is already
+ungrammatical. Its deployed configuration (a zero-shot Qwen3-4B probe confirmed by a cloud
+model) is precise on the benchmark's own sets, but on grammatical speech the residual false
+alarms are dominated by one cause: the recognizer did not hear what was said. Correcting a
+learner for a word they never said is worse than staying silent, and a grammar model cannot
+see the problem: the transcript it reads \emph{is} ungrammatical.
+
+The recognizer, however, knows when it is unsure. We ask three questions:
+\begin{enumerate}
+\item Does a streaming recognizer's word confidence identify the words it got wrong on real
+non-native speech, including the words a learner mispronounced?
+\item If a correction is turned into a clarifying question whenever its words are poorly heard,
+how many false corrections are removed, and how many right corrections are lost?
+\item How small can the verifier be made by removing whole layers, and does a short healing
+fine-tune restore it?
+\end{enumerate}
+
+\section{Related work}
+\paragraph{Spoken grammatical error correction.}
+Spoken GEC differs from written GEC in disfluencies, the absence of punctuation and, above all,
+recognition errors \citep{lu2020spoken}. The Speak \& Improve Challenge 2025
+\citep{qian2024sandi} provides learner speech with manual transcriptions and error labels and
+cascaded baselines; its data are licensed for the challenge. Written benchmarks such as JFLEG
+\citep{napoles2017jfleg} contain no speech. Our benchmark differs from both in that it scores
+\emph{when} a verifier can decide, on streaming partial transcripts.
+
+\paragraph{Recognizer confidence.}
+Laptev and Ginsburg \citep{laptev2023confidence} propose fast entropy-based word confidence for
+CTC and RNN-T models, implemented in NeMo; we use it unchanged. Asking a clarifying question
+on a non-understanding is a standard recovery strategy in spoken dialogue systems
+\citep{bohus2005sorry}; we apply it to feedback rather than to task understanding.
+
+\paragraph{Pronunciation assessment.}
+SpeechOcean762 \citep{zhang2021speechocean} has 5,000 English utterances read by 250 Mandarin
+speakers, half of them children, each word scored 0--10 by five experts. We use it not to
+assess pronunciation but as real non-native speech with a known script, so that every
+recognition error is known.
+
+\paragraph{Depth pruning.}
+ShortGPT \citep{men2024shortgpt} removes the layers whose output is most similar to their input
+(lowest block influence); Gromov et al.\ \citep{gromov2025deeper} remove contiguous deep blocks
+and heal with QLoRA \citep{dettmers2023qlora}. We apply block-influence pruning to a
+classification probe rather than to a generator, and heal by distillation
+\citep{hinton2015distilling} from the unpruned probe with LoRA \citep{hu2022lora}.
+
+\section{Setup}
+\paragraph{Recognizer.} NVIDIA Nemotron streaming English 0.6B, a cache-aware RNN-T, greedy
+decoding. Word confidence is the entropy-based measure of \citet{laptev2023confidence}
+(Tsallis entropy, $\alpha=0.5$, exponential normalization, mean over a word's frames).
+A correction is spoken only after the utterance ends, so the gate waits for no extra audio:
+the final transcript's confidences are already known.
+
+\paragraph{Verifier.} The deployed corrector fires when a zero-shot probe,
+Qwen3-4B-Instruct-2507 \citep{qwen3} in 4-bit NF4 asked whether the sentence is ungrammatical,
+gives $P(\text{Yes}) \geq 0.99$ on the final transcript \emph{and} a cloud model (Claude Haiku
+4.5) returns a correction naming the wrong words. The probe takes \ProbeMs{}~ms; the cloud
+check about 0.9~s.
+
+\paragraph{The gate.} Given a correction, let $c$ be the lowest word confidence over the words
+the correction calls wrong (\emph{targeted gate}), or over all words (\emph{utterance gate}),
+falling back to all words if the named words are not found in the transcript. If $c<\tau$ the
+tutor asks ``Did you say \emph{w}?'' about the least confident word $w$ instead of correcting.
+$\tau$ is the threshold with the best F1 for ``this word is misrecognized'' on the SpeechOcean762
+training half; it is then fixed for every other result.
+
+\paragraph{Data.}
+\emph{SpeechOcean762}: we transcribe all 5,000 utterances and align each transcript to its
+script (Levenshtein, ties toward matches); a recognized word is \emph{misrecognized} if it is a
+substitution or an insertion. \SOGarbled{} of the \SOTest{} test utterances contain at least
+one recognition error. For the grammar experiment we drop utterances whose script itself is
+flagged by the corrector (some scripts are ungrammatical), so every remaining correction is a
+false correction caused by recognition.
+\emph{Benchmark}: the three sets of streaming-grammar-bench (corpus: injected errors; natural:
+learner-style errors; clean: grammatical speech), synthesized speech, test split, rows of the
+reporting half only.
+
+\section{Results}
+
+\subsection{Confidence finds misheard words}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\linewidth]{confidence-roc.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{confidence-by-accuracy.pdf}
+\caption{Left: ROC of $1-$confidence for misrecognized words (word level) and for utterances
+with any recognition error (minimum over words), SpeechOcean762 test. The dot is the threshold
+fitted on train. Right: share of recognized words held below $\tau$ and share misrecognized, by
+the experts' accuracy score for the word read there.}
+\label{fig:conf}
+\end{figure}
+
+Of the \SOWords{} words the recognizer output on the SpeechOcean762 test half, \SOWrongWords{}
+are misrecognized (substitutions or insertions against the script), and \SOGarbled{} of the
+\SOTest{} utterances (\SOGarbledPct{}) contain at least one such word: the speakers are learners,
+half of them children. Word confidence ranks misrecognized words above correct ones with AUROC
+\WordAuroc{}; the minimum confidence of an utterance ranks garbled utterances with AUROC
+\UttAuroc{} (Fig.~\ref{fig:conf}, left). The threshold fitted on the training half,
+$\tau=\Tau{}$, holds back words with precision \WordPrec{} and recall \WordRec{}
+(Fig.~\ref{fig:sweep}). Confidence follows the experts' scores (Fig.~\ref{fig:conf}, right):
+\BandLowBelow{} of the words scored 0--4 fall below $\tau$, against \BandHighBelow{} of those
+scored 9--10. The recognizer misrecognizes \BandLowWrong{} of the badly pronounced words, so a
+mispronounced word usually reaches the grammar checker as a different word, and the confidence
+is what tells the two cases apart.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\linewidth]{confidence-sweep.pdf}
+\caption{Precision and recall of ``confidence $<\tau$'' as a detector of misrecognized words,
+SpeechOcean762 test, by threshold.}
+\label{fig:sweep}
+\end{figure}
+
+\subsection{Asking instead of correcting}
+\paragraph{Real speech.} \SOScriptFlagged{} SpeechOcean762 test scripts are themselves flagged by
+the corrector (``Layla wants have some salad'') and are set aside. On the remaining \SOEligible{}
+utterances every correction is a false one, caused by the recognizer: the deployed corrector
+fires on \SOFlags{} of them (\SOFlagRate{}). The utterance gate turns \SOUttRemoved{} of these
+into questions, leaving \SOUttLeft{} false corrections (\SOUttLeftRate{} of utterances; 95\%
+Wilson interval of the share left: \SOUttLeftCI{}). \SOUttAskRight{} of the \SOUttAsks{}
+questions ask about a word that was indeed misheard; the rest ask about a well-heard word of a
+sentence that was garbled elsewhere. The targeted gate, which looks only at the words the
+correction names, asks better questions (\SOTgtAskRight{} on a misheard word) but leaves
+\SOTgtLeft{} false corrections: the recognizer's error is often not where the corrector sees
+the mistake (``I believe went'' for ``Billy went'').
+
+\paragraph{Synthesized speech.} On the benchmark the cost is visible
+(Table~\ref{tab:gate}, Fig.~\ref{fig:gate}): of \BenchRightNone{} right corrections,
+\BenchKeptUtt{} remain corrections under the utterance gate and \BenchKeptTgt{} under the
+targeted gate; the rest become questions, not silence. On \CleanUtts{} grammatical utterances
+the corrector makes \CleanFalseNone{} false corrections, \CleanFalseMisheard{} of them caused by
+misrecognition; the utterance gate removes only \CleanRemovedUtt{} of them.
+Synthesized voices are recognized with high confidence even when misrecognized, and many of the
+remaining errors are homophones or near-homophones (``need dough'' for ``knead dough'',
+``covered to cover''), which no acoustic confidence can flag. Figure~\ref{fig:tradeoff} shows
+the whole trade-off: on real speech the false corrections fall steeply with $\tau$ while on
+synthesized speech the right corrections are lost almost as fast as the false ones.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\linewidth]{gate-tradeoff.pdf}
+\caption{Utterance gate by threshold: false corrections left on real speech (SpeechOcean762) and,
+on the benchmark, right corrections kept and false corrections left, each as a share of its
+count without the gate.}
+\label{fig:tradeoff}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{gate-outcomes.pdf}
+\caption{What the learner hears, by gate policy. Left: real speech (SpeechOcean762), the
+corrections made on utterances whose script is grammatical, all caused by misrecognition;
+questions split by whether the word asked about was misheard. Middle: ungrammatical benchmark
+utterances (corpus and natural, test). Right: the corrector's flags on grammatical benchmark
+utterances, split by cause (misrecognition or the corrector's own error).}
+\label{fig:gate}
+\end{figure}
+
+\input{table-gate}
+
+\subsection{How many layers does the verifier need?}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{block-influence.pdf}
+\caption{Block influence $1-\cos(h_\text{in},h_\text{out})$ of each layer of Qwen3-4B on 256
+probe prompts built from Tatoeba sentences with injected errors (never benchmark sentences).
+Numbers give the order of removal.}
+\label{fig:bi}
+\end{figure}
+
+\paragraph{Scoring.} The deployed probe's $P(\text{Yes})$ saturates: its fitted threshold is
+$1-2^{-23}$, one float32 step from 1, and 5.4\% of the clean utterances reach it, so no
+probability threshold gives a lower false-alarm rate. We therefore score every model in this section
+by its logit margin $\ell_\text{Yes}-\ell_\text{No}$, which ranks identically wherever the
+probability does not saturate.
+
+\paragraph{Block influence.} The first and last layers dominate (Fig.~\ref{fig:bi}); the least
+influential are layers 25--33, then 20, 34 and the middle layers 16--24. We remove layers in
+this order.
+
+\paragraph{At the deployed operating point.} Table~\ref{tab:prune} and Fig.~\ref{fig:prune}
+fit a threshold for precision $\geq 0.98$ on the corpus train and dev splits and apply it to
+the test sets. Removing 4 or 8 layers does not hurt (natural recall \RecallFullNatural{} with the full
+probe, \RecallPEightNatural{} with 8 removed, at a higher false-alarm rate); removing 12 halves
+corpus recall, and with 16 removed no threshold reaches the target. Margin healing restores
+both sets at every depth (natural recall \RecallPSixteenMNatural{} with 16 removed); KL healing
+restores the corpus only partly and natural errors not at all (\RecallPSixteenHNatural{} with
+16 removed).
+
+\paragraph{Threshold-free.} A single operating point can hide that a model is merely more
+conservative (the KL-healed models have fewer false alarms and lower recall).
+Fig.~\ref{fig:opcurve} and Table~\ref{tab:op} compare recall on natural errors at a fixed
+false-alarm budget on the clean set. At 5\%, the margin-healed models are indistinguishable
+from the full probe at every depth, while pruned-only and KL-healed models at 12 and 16 layers
+are significantly worse. At 2\%, several pruned models are significantly \emph{better} than the
+full probe (8 removed: \OpPEightTwo{} vs.\ \OpFullTwo{}): the full probe's most confident
+scores include grammatical sentences that the shallower models score lower. We do not claim a
+mechanism; the natural set has 193 errors, and the intervals are wide.
+
+\paragraph{Why KL fails.} KL between two-way distributions weights an example by how far the
+student's probability is from the teacher's. When the teacher says $P(\text{Yes})=1-10^{-7}$
+and the student $1-10^{-4}$, the KL is about $10^{-4}$ nats and the gradient almost vanishes,
+yet the student falls below the deployed threshold. Matching the margin
+($16$ vs.\ $9$ nats in this example) gives these examples the weight the threshold gives them.
+
+\paragraph{Cost.} Each removed layer saves about 0.68~ms and 48~MiB (Fig.~\ref{fig:cost}): with
+16 removed the probe takes \MsSixteen{}~ms (\MsSixteenM{}~ms with the LoRA adapter unmerged)
+instead of \MsZero{}~ms, and its weights take \GibSixteen{}~GiB instead of \GibZero{}~GiB.
+The probe is not the bottleneck of the deployed corrector, whose cloud confirmation takes about
+0.9~s; the pruned probe matters where it runs alone, on every streaming prefix, or on a smaller
+GPU.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{prune-opcurve.pdf}
+\caption{Recall on natural learner errors against the false-alarm rate on grammatical speech, as
+the threshold sweeps (logit-margin scores; an utterance is flagged if any prefix reaches the
+threshold).}
+\label{fig:opcurve}
+\end{figure}
+
+\input{table-op}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{prune-cost.pdf}
+\caption{Latency for one 12-word prefix (batch 1, median of 60, RTX 5070 Ti, 16~GB, NF4) and
+weight memory, by layers removed.}
+\label{fig:cost}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{prune-recall.pdf}
+\caption{Recall at precision $\geq 0.98$ (threshold fitted on the corpus train and dev
+splits) and the false-alarm rate on the clean set, by layers removed.}
+\label{fig:prune}
+\end{figure}
+
+\input{table-prune}
+
+\section{Limitations}
+The benchmark speech is synthesized; SpeechOcean762 is real but read, from Mandarin speakers
+only, and its scripts are simple. The gate is evaluated on final transcripts; questions are
+counted, not tested with learners, and whether a learner prefers a question to a silent miss is
+not measured. The confidence threshold is fitted on read child and adult speech and may not
+transfer to spontaneous speech. Pruning is evaluated at a single target precision, with
+thresholds re-fitted per model. Healing used synthetic errors only.
+
+\section{Release}
+Code, the word confidences for every benchmark utterance, the SpeechOcean762 transcripts with
+confidences (CC BY 4.0, derived from SpeechOcean762, CC BY 4.0) and every result file are in
+the benchmark repository and its Hugging Face dataset. Each figure has a CSV with its numbers.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

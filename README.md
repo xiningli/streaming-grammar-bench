@@ -55,6 +55,54 @@ Verifiers in the table:
   weights are not included; `own-no-agreement` leaves subject-verb agreement out of training.
 - `both` / `own-full+probe`: both verifiers must agree.
 
+## Ask before you correct: recognizer confidence and depth pruning
+
+The paper in [`paper/main.pdf`](paper/main.pdf) (source in `paper/`) adds two studies on top of
+the benchmark.
+
+**A confidence gate.** Before a correction is spoken, the tutor checks the recognizer's word
+confidences (NeMo entropy-based confidence, the same streaming recognizer as the traces). If any
+word is below τ = 0.20 (fitted on SpeechOcean762 train), the tutor asks "Did you say *X*?"
+instead of correcting.
+
+| | Without the gate | Utterance gate |
+|---|---|---|
+| Real L2 speech (SpeechOcean762 test, scripts the corrector passes): false corrections | 263 of 2,230 (11.8%) | 20 (0.9%); 243 become questions |
+| Benchmark, ungrammatical (corpus + natural test): right corrections | 206 | 182 (+24 questions) |
+| Benchmark, grammatical (clean test): false corrections | 31 of 1,492 | 23 (+8 questions) |
+
+Word confidence finds misrecognized words with AUROC 0.815 on real non-native speech, and
+utterances with any recognition error with AUROC 0.849. On synthesized speech the gate helps
+little: misrecognitions of synthesized voices are confident, and homophones ("need dough" for
+"knead dough") are invisible to confidence.
+
+**Depth pruning.** The Qwen3-4B probe's layers are ranked by block influence; removing the 16
+least influential of 36 and healing with LoRA by distilling the full probe's Yes–No logit
+margin keeps recall on natural errors at a 5% false-alarm budget (0.472 vs. 0.487, paired
+bootstrap difference [−0.06, +0.07]) at 17.9 ms instead of 26.0 ms per prefix. Distilling
+P(Yes) with KL does not (0.280): the deployed threshold sits where P(Yes) is within 1e-7 of 1.
+
+Figures (PDF, PNG and a CSV of each figure's numbers) are in `results/figures/`; the result files
+are `results/gate.json`, `results/opcurve.json`, `results/prune-latency.json` and the pruned
+models' lines in `results/report*.json`.
+
+Reproduce from the committed data (CPU, plus a GPU for any probe scores not cached, and
+`ANTHROPIC_API_KEY` for the corrector's confirmations):
+
+```bash
+python -m grammar_bench.gate        # results/gate.json
+python -m grammar_bench.prune order # results/prune-order.json (committed)
+python -m grammar_bench.heal --k 16 --loss margin
+python -m grammar_bench.evaluate --verifiers probe-logit probe-p16-logit probe-p16m-logit
+python -m grammar_bench.opcurve probe-logit probe-p16-logit probe-p16m-logit
+python -m grammar_bench.prune latency
+python -m grammar_bench.figures     # results/figures/
+python -m grammar_bench.paper paper/ && (cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main)
+```
+
+The gate's word repair uses `/usr/share/dict/words` when present (to tell a word the recognizer
+split, "rec ycle", from two words run together, "longbut").
+
 ## Data
 
 All in `data/` (CC BY 4.0, see `DATA_LICENSE`). Also on Hugging Face: [xiningli/streaming-grammar-bench](https://huggingface.co/datasets/xiningli/streaming-grammar-bench) (card in `hf/README.md`).
@@ -67,6 +115,8 @@ All in `data/` (CC BY 4.0, see `DATA_LICENSE`). Also on Hugging Face: [xiningli/
 | `clean.jsonl` | 3,050 | grammatical utterances only, for a tight false-alarm bound: ordinary, loose spoken, *hard* (grammatical constructions a careless checker flags) and corpus-like lines |
 | `traces*.jsonl` | one per utterance | what a streaming recognizer (NVIDIA Nemotron streaming ASR) produced from synthetic speech of each utterance, partial by partial: `t` is when a partial was known, `speech_end` when the speech ended |
 | `audit*.json` | one per utterance | an independent judge's (Claude Sonnet) grammatical / ungrammatical label; utterances where it disagrees with the label are left out of scoring, and the count is reported |
+| `confidence.jsonl` | 4,705 | every benchmark utterance's final transcript from the recognizer with word confidence on: each word with its confidence and times |
+| `speechocean-{train,test}.jsonl` | 2,500 each | SpeechOcean762 (CC BY 4.0, see `DATA_LICENSE`): script, speaker, age, the experts' word scores, and our recognizer's transcript with word confidences; no audio |
 
 The speech was synthesized with Qwen3-TTS VoiceDesign voices described in text
 (`grammar_bench/corpus.py`, several of them non-native); no recording of a real person is used.
@@ -74,7 +124,7 @@ The audio itself is not included: the traces are what the benchmark replays.
 
 ## Running
 
-Python 3.11+ with `numpy`, `scipy`, `torch` and `transformers` for the model verifiers. Score a
+Python 3.11+ with `numpy`, `scipy`, `torch` and `transformers` for the model verifiers (and `peft`, `bitsandbytes`, `scikit-learn`, `matplotlib` for the paper's studies). Score a
 verifier on the committed traces (no recognizer, no audio, no GPU needed for a light verifier):
 
 ```bash
@@ -122,4 +172,10 @@ Tests: `python -m pytest tests`.
 ```
 Xining Li. Streaming grammar verifier benchmark. 2026.
 https://github.com/xiningli/streaming-grammar-bench
+
+Xining Li. Ask Before You Correct: Recognizer Confidence and Depth Pruning for Real-Time
+Spoken Grammar Feedback. 2026. paper/main.pdf in the repository above.
 ```
+
+SpeechOcean762: Junbo Zhang et al. speechocean762: An Open-Source Non-native English Speech
+Corpus for Pronunciation Assessment. Interspeech 2021.

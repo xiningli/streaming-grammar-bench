@@ -2,3 +2,7 @@ work/
 __pycache__/
 *.pyc
 .pytest_cache/
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.out

@@ -1,0 +1,50 @@
+{
+ "probe-p0": {
+  "layers": 36,
+  "ms_median": 25.98,
+  "ms_p90": 26.08,
+  "weights_mib": 2475
+ },
+ "probe-p4": {
+  "layers": 32,
+  "ms_median": 23.26,
+  "ms_p90": 23.33,
+  "weights_mib": 2282
+ },
+ "probe-p8": {
+  "layers": 28,
+  "ms_median": 20.54,
+  "ms_p90": 20.7,
+  "weights_mib": 2090
+ },
+ "probe-p12": {
+  "layers": 24,
+  "ms_median": 17.8,
+  "ms_p90": 18.39,
+  "weights_mib": 1897
+ },
+ "probe-p16": {
+  "layers": 20,
+  "ms_median": 15.08,
+  "ms_p90": 15.65,
+  "weights_mib": 1705
+ },
+ "probe-p8m": {
+  "layers": 28,
+  "ms_median": 25.18,
+  "ms_p90": 25.32,
+  "weights_mib": 2188
+ },
+ "probe-p12m": {
+  "layers": 24,
+  "ms_median": 21.25,
+  "ms_p90": 21.94,
+  "weights_mib": 1981
+ },
+ "probe-p16m": {
+  "layers": 20,
+  "ms_median": 17.95,
+  "ms_p90": 18.03,
+  "weights_mib": 1775
+ }
+}

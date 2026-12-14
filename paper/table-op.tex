@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\small
+\caption{Recall on natural errors at a fixed false-alarm budget on the clean set (threshold-free comparison; scores are Yes--No logit margins). Brackets: 95\% paired bootstrap intervals (2{,}000 resamples of both sets); $\Delta$: difference from the full probe.}
+\label{tab:op}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{FPR $\leq$ 2\%} & \multicolumn{2}{c}{FPR $\leq$ 5\%} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & recall & $\Delta$ & recall & $\Delta$ \\
+\midrule
+full (36) & 0.104 [0.06, 0.21] & -- & 0.487 [0.38, 0.57] & -- \\
+8 removed & 0.435 [0.34, 0.50] & +0.332 [+0.20, +0.40] & 0.513 [0.44, 0.59] & +0.026 [$-$0.03, +0.11] \\
+8 removed, margin & 0.259 [0.17, 0.35] & +0.155 [+0.07, +0.22] & 0.508 [0.43, 0.58] & +0.021 [$-$0.03, +0.09] \\
+12 removed & 0.212 [0.15, 0.27] & +0.109 [+0.00, +0.17] & 0.295 [0.23, 0.36] & $-$0.192 [$-$0.27, $-$0.09] \\
+12 removed, KL & 0.135 [0.08, 0.18] & +0.031 [$-$0.09, +0.09] & 0.212 [0.16, 0.29] & $-$0.275 [$-$0.35, $-$0.17] \\
+12 removed, margin & 0.316 [0.25, 0.41] & +0.212 [+0.12, +0.27] & 0.492 [0.41, 0.57] & +0.005 [$-$0.05, +0.08] \\
+16 removed & 0.083 [0.05, 0.13] & $-$0.021 [$-$0.14, +0.05] & 0.119 [0.07, 0.16] & $-$0.368 [$-$0.46, $-$0.25] \\
+16 removed, KL & 0.202 [0.14, 0.26] & +0.098 [$-$0.02, +0.16] & 0.280 [0.22, 0.36] & $-$0.207 [$-$0.27, $-$0.11] \\
+16 removed, margin & 0.264 [0.19, 0.33] & +0.161 [+0.06, +0.21] & 0.472 [0.39, 0.57] & $-$0.016 [$-$0.06, +0.07] \\
+\bottomrule
+\end{tabular}}
+\end{table}

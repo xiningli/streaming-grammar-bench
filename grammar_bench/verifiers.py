@@ -109,8 +109,13 @@ class GrammarProbe:
             inputs = self.tokenizer(prompts, return_tensors="pt", padding=True).to("cuda")
             with torch.inference_mode():
                 logits = self.model(**inputs, logits_to_keep=1).logits[:, -1, [self.yes, self.no]].float()
-            probs = torch.softmax(logits, -1)[:, 0].tolist()
-            out.extend(0.0 if not p.strip() else s for p, s in zip(batch, probs))
+            if getattr(self, "logit", False):  # logit(Yes) - logit(No): no saturation near P = 1
+                probs = (logits[:, 0] - logits[:, 1]).tolist()
+                empty = -100.0
+            else:
+                probs = torch.softmax(logits, -1)[:, 0].tolist()
+                empty = 0.0
+            out.extend(empty if not p.strip() else s for p, s in zip(batch, probs))
         return out
 
 

@@ -4,3 +4,8 @@ torch
 transformers
 requests
 soundfile
+peft
+bitsandbytes
+scikit-learn
+matplotlib
+pyarrow

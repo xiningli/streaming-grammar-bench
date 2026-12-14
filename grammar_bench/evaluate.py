@@ -60,6 +60,18 @@ def fingerprint(name: str) -> str:
     if name.startswith("own-"):
         weights = WORK / "models" / name[4:] / "model.safetensors"
         return f"{weights.stat().st_size}-{int(weights.stat().st_mtime)}"
+    if name.endswith("-logit"):  # the same model scored by its Yes-No logit margin
+        return fingerprint(name[:-len("-logit")]) + "-logit"
+    if name.startswith("probe-p"):  # a depth-pruned probe: the prompt, the layer ranking and k
+        from grammar_bench.prune import order
+        key = verifiers.PROBE + json.dumps(order()["order"]) + name
+        from grammar_bench.prune import parse
+        k, healed = parse(name)
+        if healed:  # healed: the adapter's weights
+            from grammar_bench.heal import adapter_dir
+            weights = adapter_dir(k, healed) / "adapter_model.safetensors"
+            key += f"{weights.stat().st_size}-{int(weights.stat().st_mtime)}"
+        return hashlib.sha1(key.encode()).hexdigest()[:10]
     source = verifiers.PROBE if name == "probe" else "gotutiyan/token-ged-electra-large-bin"
     return hashlib.sha1(source.encode()).hexdigest()[:10]
 
@@ -70,7 +82,15 @@ def scores_for(name: str, rows: list[dict]) -> dict[str, float]:
     todo = sorted({p for r in rows for p in r["prefixes"]} - cache.keys())
     if todo:
         from grammar_bench import verifiers
-        if name.startswith("own-"):
+        base = name[:-len("-logit")] if name.endswith("-logit") else name
+        if base.startswith("probe-p"):
+            from grammar_bench.prune import PrunedProbe, parse
+            model = PrunedProbe(*parse(base))
+            model.logit = base != name
+        elif base == "probe" and base != name:
+            model = verifiers.GrammarProbe()
+            model.logit = True
+        elif name.startswith("own-"):
             # Our own prefix-aware detector (verify/train_detector.py), by its model directory.
             model = verifiers.GrammarDetector(str(WORK / "models" / name[4:]))
         else:

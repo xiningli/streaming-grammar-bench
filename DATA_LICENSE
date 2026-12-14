@@ -7,3 +7,10 @@ Copyright (c) 2026 Xining Li. Attribution: "Streaming grammar verifier benchmark
 The sentences were generated with Qwen3-4B (Apache-2.0) and Claude Haiku 4.5; the labels were
 audited with Claude Sonnet; the traces were produced by a streaming speech recognizer from
 synthetic speech. No third-party corpus text is included.
+
+Exception: data/speechocean-train.jsonl and data/speechocean-test.jsonl are derived from
+SpeechOcean762 (Zhang et al., "speechocean762: An Open-Source Non-native English Speech Corpus
+for Pronunciation Assessment", Interspeech 2021; https://www.openslr.org/101/), licensed under
+CC BY 4.0. They hold its scripts, speaker ids and ages, and the experts' word and sentence
+scores, together with our recognizer's transcripts and word confidences of its audio. The audio
+is not included. Our additions are released under the same license.

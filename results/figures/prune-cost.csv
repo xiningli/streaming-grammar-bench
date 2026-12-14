@@ -1,0 +1,9 @@
+model,layers_removed,ms_median,ms_p90,weights_mib
+pruned,0,25.98,26.08,2475
+pruned,4,23.26,23.33,2282
+pruned,8,20.54,20.7,2090
+pruned,12,17.8,18.39,1897
+pruned,16,15.08,15.65,1705
+healed-margin,8,25.18,25.32,2188
+healed-margin,12,21.25,21.94,1981
+healed-margin,16,17.95,18.03,1775

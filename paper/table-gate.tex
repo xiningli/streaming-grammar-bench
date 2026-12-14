@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering\small
+\caption{What the learner hears, by gate policy ($\tau=0.20$). Real speech: utterances whose script passes the corrector, so every correction is caused by misrecognition; ``on misheard'' counts questions whose word was indeed misrecognized. Benchmark: test split, synthesized speech.}
+\label{tab:gate}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Real speech (SpeechOcean762)} & \multicolumn{2}{c}{Benchmark, ungrammatical} & \multicolumn{2}{c}{Benchmark, grammatical} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Gate & false corr. & questions (on misheard) & corrections & questions & false corr. & questions \\
+\midrule
+no gate & 263 & 0 & 206 & 0 & 31 & 0 \\
+utterance gate & 20 & 243 (158) & 182 & 24 & 23 & 8 \\
+targeted gate & 52 & 211 (145) & 186 & 20 & 27 & 4 \\
+\bottomrule
+\end{tabular}}
+\end{table}
